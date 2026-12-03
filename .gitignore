@@ -1,0 +1,5 @@
+﻿node_modules/
+*.tmp
+service.lock
+memories.jsonl
+index.jsonl
