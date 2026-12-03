@@ -190,11 +190,40 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
       }
 
       if (pathname === '/view' && req.method === 'GET') {
-        const view = buildView(store, {
-          conversation: url.searchParams.get('conversation') || '',
-          query: url.searchParams.get('query') || '',
-          limit: Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 20)),
-        })
+        const conversation = url.searchParams.get('conversation') || ''
+        const query = String(url.searchParams.get('query') || '').trim()
+        const limit = Math.min(100, Math.max(1, Number(url.searchParams.get('limit')) || 20))
+        let recall = []
+        if (query) {
+          const tokens = loadTokens(dir)
+          const tokenHits = searchTokens(tokens, query, { limit: limit * 3 })
+          const embeddingMap = loadEmbeddings(dir)
+          let vectorHits = []
+          if (embeddingMap.size) {
+            try {
+              const queryVector = await embedOne(query)
+              vectorHits = searchEmbeddings(embeddingMap, queryVector, { limit: limit * 3 })
+            } catch {}
+          }
+          const tokenMax = Math.max(1, ...tokenHits.map((hit) => hit.score))
+          const merged = new Map()
+          for (const hit of tokenHits) {
+            const cur = merged.get(hit.id) ?? { token: 0, vector: 0 }
+            cur.token = hit.score / tokenMax
+            merged.set(hit.id, cur)
+          }
+          for (const hit of vectorHits) {
+            const cur = merged.get(hit.id) ?? { token: 0, vector: 0 }
+            cur.vector = Math.max(0, hit.score)
+            merged.set(hit.id, cur)
+          }
+          const hits = [...merged.entries()]
+            .map(([id, score]) => ({ id, score: score.token * 0.45 + score.vector * 0.55 }))
+            .sort((a, b) => b.score - a.score)
+            .slice(0, limit)
+          recall = hits.map((hit) => store.get(hit.id)).filter(Boolean)
+        }
+        const view = buildView(store, { conversation, query: recall.length ? '' : query, limit, recall })
         send(res, 200, { ok: true, ...view })
         return
       }

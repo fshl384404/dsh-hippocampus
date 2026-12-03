@@ -57,7 +57,7 @@ function scoreMemory(memory, terms) {
   return score
 }
 
-export function buildView(store, { conversation = '', query = '', limit = 20, maxChars = DEFAULT_MAX_CHARS } = {}) {
+export function buildView(store, { conversation = '', query = '', limit = 20, maxChars = DEFAULT_MAX_CHARS, recall = [] } = {}) {
   const all = store.list({ limit: 100000 })
   const core = all
     .filter((m) => m.alwaysRecall)
@@ -68,16 +68,21 @@ export function buildView(store, { conversation = '', query = '', limit = 20, ma
     pool = pool.filter((m) => !m.conversation || m.conversation === conversation)
   }
 
+  const recallList = (Array.isArray(recall) ? recall : []).filter((m) => m && !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY)
+  const recallIds = new Set(recallList.map((m) => m.id))
+  let rest = pool.filter((m) => !recallIds.has(m.id))
+
   const terms = queryTerms(query)
   if (terms.length) {
-    pool = pool
+    rest = rest
       .map((m) => ({ memory: m, score: scoreMemory(m, terms) }))
       .filter((item) => item.score > 0)
       .sort((a, b) => b.score - a.score || Date.parse(b.memory.saidAt) - Date.parse(a.memory.saidAt))
       .map((item) => item.memory)
   } else {
-    pool = pool.sort((a, b) => Date.parse(b.saidAt) - Date.parse(a.saidAt))
+    rest = rest.sort((a, b) => Date.parse(b.saidAt) - Date.parse(a.saidAt))
   }
+  pool = [...recallList, ...rest]
 
   const lines = []
   const ids = []
