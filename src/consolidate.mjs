@@ -4,6 +4,8 @@
 import { KIND } from './store.mjs'
 import { extractKeywords, loadIndex, saveIndex } from './index.mjs'
 import { loadTokens, saveTokens, addMemoryToTokens } from './tokens.mjs'
+import { loadEmbeddings, saveEmbeddings } from './embeddings.mjs'
+import { MODEL_ID } from './embed.mjs'
 
 const dayFmt = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Shanghai',
@@ -27,7 +29,7 @@ export function listDays(store) {
   return [...days].sort()
 }
 
-export async function consolidateDay(store, day, { now = Date.now() } = {}) {
+export async function consolidateDay(store, day, { now = Date.now(), embed = false, embedder = null, embedModel = MODEL_ID } = {}) {
   const dir = store.dir
   const index = loadIndex(dir)
   const existing = index.entries.find((entry) => entry.date === day)
@@ -56,6 +58,20 @@ export async function consolidateDay(store, day, { now = Date.now() } = {}) {
   for (const memory of memories) addMemoryToTokens(tokens, memory)
   saveTokens(dir, tokens)
 
+  if (embed) {
+    const embeddings = loadEmbeddings(dir)
+    const missing = memories.filter((memory) => !embeddings.has(memory.id))
+    if (missing.length) {
+      const embedFn = embedder ?? (async (texts) => (await import('./embed.mjs')).embedTexts(texts))
+      const vectors = await embedFn(missing.map((memory) => memory.text))
+      const at = new Date(now).toISOString()
+      missing.forEach((memory, index) => {
+        embeddings.set(memory.id, { memoryId: memory.id, model: embedModel, vector: vectors[index], at })
+      })
+      saveEmbeddings(dir, embeddings)
+    }
+  }
+
   let moodHistory = null
   const today = dayOf(new Date(now).toISOString())
   const mood = store.list({ kind: KIND.MOOD, limit: 1 })[0] ?? null
@@ -78,7 +94,28 @@ export async function consolidateDay(store, day, { now = Date.now() } = {}) {
   return { ok: true, entry, moodHistory }
 }
 
-export async function consolidateAll(store, { now = Date.now() } = {}) {
+export async function embedMissing(store, { now = Date.now(), embedder = null, embedModel = MODEL_ID, batch = 32 } = {}) {
+  const dir = store.dir
+  const embeddings = loadEmbeddings(dir)
+  const missing = store
+    .list({ limit: 1000000 })
+    .filter((memory) => memory.kind === KIND.MEMORY && !embeddings.has(memory.id))
+  if (!missing.length) return { added: 0, total: embeddings.size }
+
+  const embedFn = embedder ?? (async (texts) => (await import('./embed.mjs')).embedTexts(texts))
+  const at = new Date(now).toISOString()
+  for (let i = 0; i < missing.length; i += batch) {
+    const chunk = missing.slice(i, i + batch)
+    const vectors = await embedFn(chunk.map((memory) => memory.text))
+    chunk.forEach((memory, index) => {
+      embeddings.set(memory.id, { memoryId: memory.id, model: embedModel, vector: vectors[index], at })
+    })
+  }
+  saveEmbeddings(dir, embeddings)
+  return { added: missing.length, total: embeddings.size }
+}
+
+export async function consolidateAll(store, { now = Date.now(), embed = false, embedder = null, embedModel = MODEL_ID } = {}) {
   const days = listDays(store)
   // 索引缺失时按全部记忆重建关键词倒排，避免只补当天
   const tokens = loadTokens(store.dir)
@@ -93,5 +130,7 @@ export async function consolidateAll(store, { now = Date.now() } = {}) {
   for (const day of days) {
     results.push({ day, ...(await consolidateDay(store, day, { now })) })
   }
-  return { days: days.length, results }
+  if (!embed) return { days: days.length, results }
+  const embedded = await embedMissing(store, { now, embedder, embedModel })
+  return { days: days.length, results, embedded }
 }

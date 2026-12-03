@@ -1,5 +1,10 @@
-﻿node_modules/
+node_modules/
+.cache/
 *.tmp
 service.lock
+service.url
+service.token
 memories.jsonl
 index.jsonl
+tokens.json
+embeddings.jsonl

@@ -13,11 +13,12 @@ import { MemoryStore } from '../src/store.mjs'
 import { consolidateAll, consolidateDay } from '../src/consolidate.mjs'
 
 function parseArgs(argv = process.argv.slice(2)) {
-  const args = { dir: path.join(os.homedir(), '.dsh', 'surfcore', 'memory-v2'), day: '' }
+  const args = { dir: path.join(os.homedir(), '.dsh', 'surfcore', 'memory-v2'), day: '', embed: true }
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i]
     if (a === '--dir') args.dir = path.resolve(argv[++i])
     else if (a === '--day') args.day = String(argv[++i] ?? '')
+    else if (a === '--no-embed') args.embed = false
   }
   return args
 }
@@ -30,8 +31,8 @@ try {
     const result = await consolidateDay(store, args.day, { now })
     console.log(JSON.stringify(result, null, 2))
   } else {
-    const result = await consolidateAll(store, { now })
-    console.log(JSON.stringify({ days: result.days, results: result.results.map((row) => ({ day: row.day, skipped: row.skipped ?? null, memories: row.entry?.memoryIds?.length ?? 0, moodHistory: Boolean(row.moodHistory) })) }, null, 2))
+    const result = await consolidateAll(store, { now, embed: args.embed })
+    console.log(JSON.stringify({ days: result.days, embedded: result.embedded ?? null, results: result.results.map((row) => ({ day: row.day, skipped: row.skipped ?? null, memories: row.entry?.memoryIds?.length ?? 0, moodHistory: Boolean(row.moodHistory) })) }, null, 2))
   }
 } finally {
   store.close()

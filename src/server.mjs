@@ -13,6 +13,8 @@ import { MemoryStore, KIND } from './store.mjs'
 import { buildView } from './view.mjs'
 import { applyMoodTurn, DEFAULT_DIMS } from './mood.mjs'
 import { loadTokens, searchTokens } from './tokens.mjs'
+import { loadEmbeddings, searchEmbeddings } from './embeddings.mjs'
+import { embedOne } from './embed.mjs'
 
 const VERSION = '0.1.0'
 const BODY_LIMIT = 1024 * 1024
@@ -139,9 +141,44 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         const query = String(url.searchParams.get('q') || url.searchParams.get('query') || '').trim()
         const limit = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 10))
         const tokens = loadTokens(dir)
-        const hits = searchTokens(tokens, query, { limit })
+        const tokenHits = searchTokens(tokens, query, { limit: limit * 3 })
+        const embeddingMap = loadEmbeddings(dir)
+        let vectorHits = []
+        let embedError = null
+        if (embeddingMap.size && query) {
+          try {
+            const queryVector = await embedOne(query)
+            vectorHits = searchEmbeddings(embeddingMap, queryVector, { limit: limit * 3 })
+          } catch (error) {
+            embedError = String(error?.message ?? error)
+          }
+        }
+        const tokenMax = Math.max(1, ...tokenHits.map((hit) => hit.score))
+        const merged = new Map()
+        for (const hit of tokenHits) {
+          const cur = merged.get(hit.id) ?? { token: 0, vector: 0 }
+          cur.token = hit.score / tokenMax
+          merged.set(hit.id, cur)
+        }
+        for (const hit of vectorHits) {
+          const cur = merged.get(hit.id) ?? { token: 0, vector: 0 }
+          cur.vector = Math.max(0, hit.score)
+          merged.set(hit.id, cur)
+        }
+        const hits = [...merged.entries()]
+          .map(([id, score]) => ({ id, score: score.token * 0.45 + score.vector * 0.55, ...score }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, limit)
         const memories = hits.map((hit) => store.get(hit.id)).filter(Boolean)
-        send(res, 200, { ok: true, query, tokenCount: Object.keys(tokens).length, hits, memories })
+        send(res, 200, {
+          ok: true,
+          query,
+          tokenCount: Object.keys(tokens).length,
+          embeddingCount: embeddingMap.size,
+          embedError,
+          hits,
+          memories,
+        })
         return
       }
 
