@@ -221,7 +221,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
             .map(([id, score]) => ({ id, score: score.token * 0.45 + score.vector * 0.55 }))
             .sort((a, b) => b.score - a.score)
             .slice(0, limit)
-          recall = hits.map((hit) => store.get(hit.id)).filter(Boolean)
+          recall = hits.map((hit) => store.get(hit.id)).filter((m) => m && (!conversation || !m.conversation || m.conversation === conversation))
         }
         const view = buildView(store, { conversation, query: recall.length ? '' : query, limit, recall })
         send(res, 200, { ok: true, ...view })
