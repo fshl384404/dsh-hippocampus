@@ -1,6 +1,6 @@
 # 记忆系统分阶段计划
 
-> 2026-12-03 建立；P0 已完成；P1 SQLite 迁移与切换已完成；P2 检索基线已完成；P3 强度/遗忘已实现、默认关闭；P4 中间视图已试验、未采纳（见 surfcore/docs/cases/2026-12-03-memory-p0.md、...-p1.md、...-p2.md、...-p3.md、...-p4-negative.md，docs/p2-baseline.md、docs/p3-forgetting.md、docs/p4-negative.md）。原则：一次只切一条垂直切片；行为不变的改动优先；每阶段有验收、回滚、止损。
+> 2026-12-03 建立；P0 已完成；P1 SQLite 迁移与切换已完成；P2 检索基线已完成；P3 强度/遗忘已实现、默认关闭；P4 中间视图已试验、未采纳；P5 B站读取路径已接、待真实唤醒验证（见 surfcore/docs/cases/2026-12-03-memory-p0.md、...-p1.md、...-p2.md、...-p3.md、...-p4-negative.md、...-p5.md，docs/p2-baseline.md、docs/p3-forgetting.md、docs/p4-negative.md）。原则：一次只切一条垂直切片；行为不变的改动优先；每阶段有验收、回滚、止损。
 
 ## 总原则
 
@@ -183,6 +183,15 @@
 回滚：旧文件归档保留到验收后。
 
 时间盒：一个工作会话。
+
+**状态：2026-12-03 读取路径已接，待真实 B站 唤醒验证；旧文件未删。**
+
+- `scheduler.promptBili` → `memory-service.refreshView('bili')`；`memory.biliServiceView` 默认 true
+- `memoryCardBlockForBili` 在 service 开启时不读旧 prompt-bili；关闭时回退旧路径
+- 旧 `bili-memory.json` 迁移脚本：`surfcore/scripts/migrate-bili-memory.mjs`；`conversation=bili` 2 条
+- 验证：`/view?conversation=bili` 含公开见闻、无 QQ 私聊；迁移幂等
+- 待办：重启 DSH → 触发 B站 唤醒 → 再归档旧文件
+- 旁路：看门狗电池设置已修
 
 ## P6 可选优化
 
