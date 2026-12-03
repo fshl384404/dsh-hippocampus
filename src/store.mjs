@@ -145,6 +145,9 @@ export class MemoryStore {
   async append(input) {
     return this.#run(() => {
       const memory = normalizeMemory(input)
+      // 幂等：同一个 id 重复写入（outbox 重试、网络超时重发）直接返回已有记录。
+      const existing = this.memories.get(memory.id)
+      if (existing) return existing
       this.#appendLine(memory)
       this.memories.set(memory.id, memory)
       return memory
@@ -156,6 +159,11 @@ export class MemoryStore {
       const out = []
       for (const input of inputs) {
         const memory = normalizeMemory(input)
+        const existing = this.memories.get(memory.id)
+        if (existing) {
+          out.push(existing)
+          continue
+        }
         this.#appendLine(memory)
         this.memories.set(memory.id, memory)
         out.push(memory)

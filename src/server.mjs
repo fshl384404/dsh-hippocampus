@@ -73,14 +73,16 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
   fs.mkdirSync(dir, { recursive: true })
   const authToken = loadToken(dir, token)
   const store = await new MemoryStore({ dir }).open()
+  const metrics = { startedAt: new Date().toISOString(), requests: 0, errors: 0, viewErrors: 0, searchErrors: 0, lastError: null, lastErrorAt: null }
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`)
     const pathname = url.pathname.replace(/\/+$/, '') || '/'
+    metrics.requests += 1
 
     try {
       if (pathname === '/health') {
-        send(res, 200, { ok: true, version: VERSION, size: store.size, errors: store.errors.length })
+        send(res, 200, { ok: true, version: VERSION, size: store.size, errors: store.errors.length, metrics })
         return
       }
 
@@ -157,6 +159,9 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
             const queryVector = await embedOne(query)
             vectorHits = searchEmbeddings(embeddingMap, queryVector, { limit: limit * 3 })
           } catch (error) {
+            metrics.searchErrors += 1
+            metrics.lastError = 'search: ' + String(error?.message ?? error)
+            metrics.lastErrorAt = new Date().toISOString()
             embedError = String(error?.message ?? error)
           }
         }
@@ -173,7 +178,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
           merged.set(hit.id, cur)
         }
         const hits = [...merged.entries()]
-          .map(([id, score]) => ({ id, score: score.token * 0.45 + score.vector * 0.55, ...score }))
+          .map(([id, score]) => ({ id, score: score.token * 0.25 + score.vector * 0.75, ...score }))
           .sort((a, b) => b.score - a.score)
           .slice(0, limit)
         const memories = hits.map((hit) => store.get(hit.id)).filter(Boolean)
@@ -203,7 +208,11 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
             try {
               const queryVector = await embedOne(query)
               vectorHits = searchEmbeddings(embeddingMap, queryVector, { limit: limit * 3 })
-            } catch {}
+            } catch (error) {
+              metrics.viewErrors += 1
+              metrics.lastError = 'view: ' + String(error?.message ?? error)
+              metrics.lastErrorAt = new Date().toISOString()
+            }
           }
           const tokenMax = Math.max(1, ...tokenHits.map((hit) => hit.score))
           const merged = new Map()
@@ -217,13 +226,14 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
             cur.vector = Math.max(0, hit.score)
             merged.set(hit.id, cur)
           }
-          const hits = [...merged.entries()]
-            .map(([id, score]) => ({ id, score: score.token * 0.45 + score.vector * 0.55 }))
+          const ranked = [...merged.entries()]
+            .map(([id, score]) => ({ id, score: score.token * 0.25 + score.vector * 0.75 }))
             .sort((a, b) => b.score - a.score)
-            .slice(0, limit)
+          const focused = ranked.filter((hit) => hit.score >= 0.28)
+          const hits = (focused.length ? focused : ranked).slice(0, Math.min(limit, 15))
           recall = hits.map((hit) => store.get(hit.id)).filter((m) => m && (!conversation || !m.conversation || m.conversation === conversation))
         }
-        const view = buildView(store, { conversation, query: recall.length ? '' : query, limit, recall })
+        const view = buildView(store, { conversation, query: recall.length ? '' : query, limit: recall.length ? recall.length : limit, recall })
         send(res, 200, { ok: true, ...view })
         return
       }
@@ -245,6 +255,9 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
 
       send(res, 404, { ok: false, code: 'not_found', error: `未知接口：${pathname}` })
     } catch (error) {
+      metrics.errors += 1
+      metrics.lastError = String(error?.message ?? error)
+      metrics.lastErrorAt = new Date().toISOString()
       const code = error?.code === 'bad_request' ? 400 : 500
       send(res, code, { ok: false, code: error?.code || 'internal', error: String(error?.message ?? error) })
     }

@@ -108,6 +108,25 @@ test('坏行不阻塞加载，记录到 errors', async () => {
   fs.rmSync(dir, { recursive: true, force: true })
 })
 
+test('同一 id 重复写入是幂等的', async () => {
+  const dir = tempDir()
+  const store = await new MemoryStore({ dir }).open()
+  try {
+    const first = await store.append({ id: 'same-id', text: '只应存在一次' })
+    const second = await store.append({ id: 'same-id', text: '只应存在一次' })
+    assert.equal(first.id, second.id)
+    assert.equal(store.size, 1)
+    const lines = fs.readFileSync(path.join(dir, 'memories.jsonl'), 'utf8').trim().split(/\r?\n/)
+    assert.equal(lines.length, 1)
+    const many = await store.appendMany([{ id: 'same-id', text: '只应存在一次' }, { text: '另一条' }])
+    assert.equal(store.size, 2)
+    assert.equal(many.length, 2)
+  } finally {
+    store.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('空文本拒绝写入', async () => {
   const dir = tempDir()
   const store = await new MemoryStore({ dir }).open()
