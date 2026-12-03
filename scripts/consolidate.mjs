@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+/**
+ * 手动/计划任务入口：夜间整理
+ *
+ * 用法：
+ *   node scripts/consolidate.mjs                 # 整理所有未建索引的日期
+ *   node scripts/consolidate.mjs --day 2026-12-03
+ *   node scripts/consolidate.mjs --dir <memory 目录>
+ */
+import path from 'node:path'
+import os from 'node:os'
+import { MemoryStore } from '../src/store.mjs'
+import { consolidateAll, consolidateDay } from '../src/consolidate.mjs'
+
+function parseArgs(argv = process.argv.slice(2)) {
+  const args = { dir: path.join(os.homedir(), '.dsh', 'surfcore', 'memory-v2'), day: '' }
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i]
+    if (a === '--dir') args.dir = path.resolve(argv[++i])
+    else if (a === '--day') args.day = String(argv[++i] ?? '')
+  }
+  return args
+}
+
+const args = parseArgs()
+const store = await new MemoryStore({ dir: args.dir }).open()
+try {
+  const now = Date.now()
+  if (args.day) {
+    const result = await consolidateDay(store, args.day, { now })
+    console.log(JSON.stringify(result, null, 2))
+  } else {
+    const result = await consolidateAll(store, { now })
+    console.log(JSON.stringify({ days: result.days, results: result.results.map((row) => ({ day: row.day, skipped: row.skipped ?? null, memories: row.entry?.memoryIds?.length ?? 0, moodHistory: Boolean(row.moodHistory) })) }, null, 2))
+  }
+} finally {
+  store.close()
+}

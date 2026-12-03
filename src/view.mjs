@@ -1,0 +1,108 @@
+/**
+ * 按需视图：从记忆流现算一段提示词文本。
+ *
+ * 规则：
+ *   - 核心记忆（alwaysRecall）永远先带
+ *   - 普通记忆按查询相关性 / 时间召回
+ *   - 每条都带时间
+ *   - 不在视图里制造摘要或事实
+ */
+import { KIND } from './store.mjs'
+
+const SPEAKER_LABEL = { owner: '主人', self: '她', third: '第三方' }
+const DEFAULT_MAX_CHARS = 2400
+const FOOTER = '（时间是先后顺序；同一件事以较新的为准；时间接近或不确定时并列说明，不要当成确定事实。）'
+
+const timeFmt = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+})
+
+function formatTime(isoText) {
+  const ms = Date.parse(String(isoText ?? ''))
+  if (!Number.isFinite(ms)) return '时间不明'
+  return timeFmt.format(new Date(ms)).replace(/\//g, '-')
+}
+
+function formatLine(memory) {
+  const speaker = SPEAKER_LABEL[memory.speaker] ?? '第三方'
+  return `- ${formatTime(memory.saidAt)} ${speaker}：${String(memory.text).replace(/\s+/g, ' ')}`
+}
+
+function queryTerms(query) {
+  const text = String(query ?? '').toLowerCase().trim()
+  if (!text) return []
+  const terms = new Set()
+  for (const part of text.split(/[^\u4e00-\u9fa5a-z0-9]+/)) {
+    if (!part) continue
+    if (/[\u4e00-\u9fa5]/.test(part)) {
+      if (part.length <= 2) terms.add(part)
+      else for (let i = 0; i + 2 <= part.length; i += 1) terms.add(part.slice(i, i + 2))
+    } else if (part.length >= 3) {
+      terms.add(part)
+    }
+  }
+  return [...terms]
+}
+
+function scoreMemory(memory, terms) {
+  const text = String(memory.text ?? '').toLowerCase()
+  let score = 0
+  for (const term of terms) if (text.includes(term)) score += 1
+  if (score) score += (Number(memory.weight) || 0) / 1000
+  return score
+}
+
+export function buildView(store, { conversation = '', query = '', limit = 20, maxChars = DEFAULT_MAX_CHARS } = {}) {
+  const all = store.list({ limit: 100000 })
+  const core = all
+    .filter((m) => m.alwaysRecall)
+    .sort((a, b) => (Number(b.weight) || 0) - (Number(a.weight) || 0))
+
+  let pool = all.filter((m) => !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY)
+  if (conversation) {
+    pool = pool.filter((m) => !m.conversation || m.conversation === conversation)
+  }
+
+  const terms = queryTerms(query)
+  if (terms.length) {
+    pool = pool
+      .map((m) => ({ memory: m, score: scoreMemory(m, terms) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || Date.parse(b.memory.saidAt) - Date.parse(a.memory.saidAt))
+      .map((item) => item.memory)
+  } else {
+    pool = pool.sort((a, b) => Date.parse(b.saidAt) - Date.parse(a.saidAt))
+  }
+
+  const lines = []
+  const ids = []
+  let chars = FOOTER.length
+  const push = (memory) => {
+    const line = formatLine(memory)
+    if (chars + line.length + 1 > maxChars) return false
+    lines.push(line)
+    ids.push(memory.id)
+    chars += line.length + 1
+    return true
+  }
+
+  for (const memory of core) push(memory)
+  let count = 0
+  for (const memory of pool) {
+    if (count >= Math.max(0, limit)) break
+    if (!push(memory)) break
+    count += 1
+  }
+
+  const body = lines.length ? lines.join('\n') : '（暂时没有可用的记忆）'
+  return {
+    text: `${body}\n\n${FOOTER}`,
+    memoryIds: ids,
+    stats: { core: core.length, recalled: count, chars: body.length + FOOTER.length },
+  }
+}

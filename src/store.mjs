@@ -41,7 +41,7 @@ const AUTHORITY_WEIGHT = {
 const SPEAKERS = new Set(Object.values(SPEAKER))
 const AUTHORITIES = new Set(Object.values(AUTHORITY))
 const KINDS = new Set(Object.values(KIND))
-const EDITABLE = new Set(['text', 'saidAt', 'at', 'speaker', 'authority', 'weight', 'alwaysRecall', 'kind'])
+const EDITABLE = new Set(['text', 'saidAt', 'at', 'speaker', 'authority', 'weight', 'alwaysRecall', 'kind', 'data', 'conversation'])
 const DEFAULT_LOCK_TTL_MS = 10 * 60 * 1000
 
 function parseTime(value) {
@@ -75,6 +75,8 @@ export function normalizeMemory(input = {}, now = Date.now()) {
   const speaker = SPEAKERS.has(input.speaker) ? input.speaker : SPEAKER.THIRD
   const kind = KINDS.has(input.kind) ? input.kind : KIND.MEMORY
   const alwaysRecall = input.alwaysRecall === true
+  const data = input.data && typeof input.data === 'object' && !Array.isArray(input.data) ? input.data : null
+  const conversation = typeof input.conversation === 'string' ? input.conversation.trim() : ''
   const id = typeof input.id === 'string' && input.id.trim() ? input.id.trim() : crypto.randomUUID()
   const createdAt = parseTime(input.createdAt) ?? now
   const updatedAt = parseTime(input.updatedAt) ?? createdAt
@@ -90,6 +92,8 @@ export function normalizeMemory(input = {}, now = Date.now()) {
     weight,
     alwaysRecall,
     kind,
+    data,
+    conversation,
     createdAt: iso(createdAt),
     updatedAt: iso(updatedAt),
   }

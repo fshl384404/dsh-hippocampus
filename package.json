@@ -1,10 +1,12 @@
-{
+﻿{
   "name": "dsh-memory",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "SurfCore 记忆服务：唯一写者、memories.jsonl、按需视图",
   "scripts": {
-    "test": "node --test test/store.test.mjs"
+    "test": "node --test test/store.test.mjs test/server.test.mjs test/mood.test.mjs test/consolidate.test.mjs test/tokens.test.mjs"
   }
 }
+
+
