@@ -27,11 +27,15 @@ npm run serve        # 默认 ~/.dsh/surfcore/memory-v2，端口 3200
 
 | 文件 | 作用 |
 | --- | --- |
-| `memories.jsonl` | 唯一记忆流 |
+| `memory.sqlite` | 当前主存储（SQLite，P1 起） |
+| `backend.txt` | 存储后端开关：`sqlite` / `jsonl` |
+| `memories.jsonl` | JSONL 备份；切换后不再自动更新 |
 | `index.jsonl` | 每日索引（关键词、摘要） |
 | `tokens.json` | 关键词倒排 |
 | `embeddings.jsonl` | BGE-small 向量（本地 ONNX） |
 | `service.token` / `service.url` | 本地接口发现 |
+
+回滚：`npm run export` 导出 DB 到 JSONL，覆盖 `memories.jsonl`，`backend.txt` 写 `jsonl`。
 
 ## 整理
 

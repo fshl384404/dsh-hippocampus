@@ -9,7 +9,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import crypto from 'node:crypto'
-import { MemoryStore, KIND } from './store.mjs'
+import { KIND } from './store.mjs'
+import { openStore, resolveBackend } from './store-factory.mjs'
 import { buildView } from './view.mjs'
 import { applyMoodTurn, DEFAULT_DIMS } from './mood.mjs'
 import { loadTokens, searchTokens } from './tokens.mjs'
@@ -69,11 +70,12 @@ function readJson(req) {
   })
 }
 
-export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, host = '127.0.0.1', token } = {}) {
+export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, host = '127.0.0.1', token, backend: backendOption } = {}) {
   fs.mkdirSync(dir, { recursive: true })
   const authToken = loadToken(dir, token)
-  const store = await new MemoryStore({ dir }).open()
-  const metrics = { startedAt: new Date().toISOString(), requests: 0, errors: 0, viewErrors: 0, searchErrors: 0, lastError: null, lastErrorAt: null }
+  const backend = String(backendOption || resolveBackend(dir)).toLowerCase()
+  const store = await openStore({ dir, backend })
+  const metrics = { startedAt: new Date().toISOString(), backend, requests: 0, errors: 0, viewErrors: 0, searchErrors: 0, lastError: null, lastErrorAt: null }
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`)

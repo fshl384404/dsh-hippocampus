@@ -10,7 +10,7 @@
 import path from 'node:path'
 import fs from 'node:fs'
 import os from 'node:os'
-import { MemoryStore } from '../src/store.mjs'
+import { openStore } from '../src/store-factory.mjs'
 import { consolidateAll, consolidateDay } from '../src/consolidate.mjs'
 
 function parseArgs(argv = process.argv.slice(2)) {
@@ -43,7 +43,7 @@ if (viaService) {
   process.exit(0)
 }
 
-const store = await new MemoryStore({ dir: args.dir }).open()
+const store = await openStore({ dir: args.dir, backend: process.env.DSH_MEMORY_BACKEND || 'jsonl' })
 try {
   const now = Date.now()
   if (args.day) {
