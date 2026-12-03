@@ -11,6 +11,21 @@ import { KIND } from './store.mjs'
 
 const SPEAKER_LABEL = { owner: '主人', self: '她', third: '第三方' }
 const DEFAULT_MAX_CHARS = 2400
+const HEADER = '【记忆（已按当前话题检索，优先直接用；缺细节再查 memory_search）】'
+function dateHint(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' }).formatToParts(now)
+  const get = (type) => parts.find((part) => part.type === type)?.value ?? ''
+  const y = Number(get('year'))
+  const m = Number(get('month'))
+  const d = Number(get('day'))
+  const names = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+  const idx = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(get('weekday'))
+  if (!Number.isFinite(y) || idx < 0) return ''
+  const monday = new Date(Date.UTC(y, m - 1, d - idx))
+  const md = `${String(monday.getUTCMonth() + 1).padStart(2, '0')}-${String(monday.getUTCDate()).padStart(2, '0')}`
+  return `（今天是 ${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')} ${names[idx]}；本周一为 ${md}。）`
+}
+
 const FOOTER = '（时间是先后顺序；同一件事以较新的为准；时间接近或不确定时并列说明，不要当成确定事实。）'
 
 const timeFmt = new Intl.DateTimeFormat('zh-CN', {
@@ -106,7 +121,7 @@ export function buildView(store, { conversation = '', query = '', limit = 20, ma
 
   const body = lines.length ? lines.join('\n') : '（暂时没有可用的记忆）'
   return {
-    text: `${body}\n\n${FOOTER}`,
+    text: `${lines.length ? `${HEADER}\n` : ''}${body}\n\n${FOOTER}${dateHint() ? `\n${dateHint()}` : ''}`,
     memoryIds: ids,
     stats: { core: core.length, recalled: count, chars: body.length + FOOTER.length },
   }
