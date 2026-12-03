@@ -8,6 +8,7 @@
  *   node scripts/consolidate.mjs --dir <memory 目录>
  */
 import path from 'node:path'
+import fs from 'node:fs'
 import os from 'node:os'
 import { MemoryStore } from '../src/store.mjs'
 import { consolidateAll, consolidateDay } from '../src/consolidate.mjs'
@@ -24,6 +25,24 @@ function parseArgs(argv = process.argv.slice(2)) {
 }
 
 const args = parseArgs()
+
+async function serviceConsolidate() {
+  try {
+    const saved = JSON.parse(fs.readFileSync(path.join(args.dir, 'service.url'), 'utf8'))
+    const token = fs.readFileSync(path.join(args.dir, 'service.token'), 'utf8').trim()
+    const res = await fetch(String(saved.url).replace(/\/+$/, '') + '/consolidate', { method: 'POST', headers: { authorization: 'Bearer ' + token } })
+    const body = await res.json()
+    if (!body.ok) return null
+    return body
+  } catch { return null }
+}
+
+const viaService = await serviceConsolidate()
+if (viaService) {
+  console.log(JSON.stringify({ via: 'service', ...viaService }, null, 2))
+  process.exit(0)
+}
+
 const store = await new MemoryStore({ dir: args.dir }).open()
 try {
   const now = Date.now()

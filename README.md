@@ -1,23 +1,41 @@
-# dsh-memory
+# dsh-hippocampus
 
-SurfCore 的记忆服务。目标是**一个写者、一份记忆流、按需视图**。
+SurfCore 的记忆服务 + DSH 工具适配器。目标是**一个写者、一份记忆、按需视图**。
 
 - 唯一存储：`memories.jsonl`
-- 唯一写者：本服务
+- 唯一写者：`scripts/serve.mjs`（独立进程）
 - 索引、视图、心情都是派生，可重建
-- 外部（桥接 / B站 / 桌宠 / 桌面）只通过接口读写，不碰文件
+- DSH 插件 `lib/index.js` 只注册 `memory_search` / `memory_read` / `memory_core_read`，不读写记忆文件
 
-设计文档见 [`docs/design.md`](docs/design.md)（来自 `surfcore/docs/memory-architecture-v2.md`）。
+设计文档见 [`docs/design.md`](docs/design.md)。
 
-## 当前进度
+## 运行
 
-- [x] 仓库骨架
-- [x] `src/store.mjs`：memories.jsonl 追加、原地更新、原子写、单实例锁
-- [ ] HTTP 接口
-- [ ] 导入旧数据
-- [ ] 索引（夜间整理产出）
-- [ ] 心情判断
-- [ ] 视图生成
+```bash
+npm install
+npm run serve        # 默认 ~/.dsh/surfcore/memory-v2，端口 3200
+```
+
+端口 3100–3199 被 Windows 保留，所以用 3200。
+
+## 数据
+
+| 文件 | 作用 |
+| --- | --- |
+| `memories.jsonl` | 唯一记忆流 |
+| `index.jsonl` | 每日索引（关键词、摘要） |
+| `tokens.json` | 关键词倒排 |
+| `embeddings.jsonl` | BGE-small 向量（本地 ONNX） |
+| `service.token` / `service.url` | 本地接口发现 |
+
+## 整理
+
+夜间整理只产出索引和当天心情历史，不产出记忆副本。
+
+```bash
+npm run consolidate             # 通过服务；服务不在时本地跑
+npm run consolidate -- --day 2026-12-03
+```
 
 ## 测试
 

@@ -1,9 +1,24 @@
 {
-  "name": "dsh-memory",
-  "version": "0.1.0",
+  "name": "dsh-hippocampus",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "SurfCore 记忆服务：唯一写者、memories.jsonl、按需视图",
+  "description": "SurfCore 记忆服务：唯一写者、memories.jsonl、按需视图、夜间索引",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./server": "./src/server.mjs",
+    "./store": "./src/store.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "scripts",
+    "docs",
+    "cordis.patch.yml",
+    "README.md"
+  ],
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "consolidate": "node scripts/consolidate.mjs",
@@ -12,5 +27,14 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^3.7.5"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
   }
 }

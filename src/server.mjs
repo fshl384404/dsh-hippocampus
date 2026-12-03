@@ -13,6 +13,7 @@ import { MemoryStore, KIND } from './store.mjs'
 import { buildView } from './view.mjs'
 import { applyMoodTurn, DEFAULT_DIMS } from './mood.mjs'
 import { loadTokens, searchTokens } from './tokens.mjs'
+import { consolidateAll } from './consolidate.mjs'
 import { loadEmbeddings, searchEmbeddings } from './embeddings.mjs'
 import { embedOne } from './embed.mjs'
 
@@ -135,6 +136,12 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
           send(res, 200, { ok: true })
           return
         }
+      }
+
+      if (pathname === '/consolidate' && req.method === 'POST') {
+        const result = await consolidateAll(store, { embed: true })
+        send(res, 200, { ok: true, days: result.days, embedded: result.embedded ?? null, results: result.results.map((row) => ({ day: row.day, skipped: row.skipped ?? null, memories: row.entry?.memoryIds?.length ?? 0 })) })
+        return
       }
 
       if (pathname === '/search' && req.method === 'GET') {

@@ -1,0 +1,10 @@
+# dsh-hippocampus 的 bundle patch —— 记忆服务（唯一写者）
+#
+# 服务由 start-all 拉起，插件只做工具适配。
+# dataDir 留空时默认 ~/.dsh/surfcore/memory-v2。
+
+- insert:
+    - id: hippocampus
+      name: 'dsh-hippocampus'
+      config:
+        dataDir: ''
