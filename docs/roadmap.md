@@ -1,6 +1,6 @@
 # 记忆系统分阶段计划
 
-> 2026-12-03 建立；P0 已完成；P1 SQLite 迁移与切换已完成（见 surfcore/docs/cases/2026-12-03-memory-p0.md、...-p1.md）。原则：一次只切一条垂直切片；行为不变的改动优先；每阶段有验收、回滚、止损。
+> 2026-12-03 建立；P0 已完成；P1 SQLite 迁移与切换已完成；P2 检索基线已完成（见 surfcore/docs/cases/2026-12-03-memory-p0.md、...-p1.md，docs/p2-baseline.md）。原则：一次只切一条垂直切片；行为不变的改动优先；每阶段有验收、回滚、止损。
 
 ## 总原则
 
@@ -87,6 +87,16 @@
 不做：改线上检索逻辑。
 
 验收：基线数字冻结，评估脚本可重复跑。
+
+**状态：2026-12-03 已完成。**
+
+- 评估集：30 test + 10 holdout；2 条核心身份记忆不参与搜索指标
+- 基线（test，28 条非核心）：keyword R@5 39.3%，vector 60.7%，hybrid 67.9%；hybrid MRR 0.547
+- holdout：keyword 70%，vector 80%，hybrid 80%
+- 原始结果：`test/eval/baseline-20261203.json`
+- 脚本：`npm run eval`
+- 隔离：`test/view-isolation.test.mjs`
+- 已知限制见 `docs/p2-baseline.md`
 
 时间盒：半个会话。
 

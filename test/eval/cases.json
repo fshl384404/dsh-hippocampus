@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "note": "检索评估集。expectedTexts 是记忆原文里的唯一子串；脚本会解析成 memory id。test 用于调参，holdout 只看不调。",
+  "cases": [
+    {
+      "id": "t01",
+      "split": "test",
+      "query": "我周一那天考试科目是什么",
+      "expectedTexts": [
+        "我11月30日要考软件工程"
+      ],
+      "tags": [
+        "date",
+        "exam"
+      ]
+    },
+    {
+      "id": "t02",
+      "split": "test",
+      "query": "11月30日几点考试",
+      "expectedTexts": [
+        "11月30日十点考试，我早点醒还可以复习一会"
+      ],
+      "tags": [
+        "time",
+        "exam"
+      ]
+    },
+    {
+      "id": "t03",
+      "split": "test",
+      "query": "11月30日考得怎么样",
+      "expectedTexts": [
+        "哈哈哈，考的全是没讲的"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "t04",
+      "split": "test",
+      "query": "12月4日还有什么考试",
+      "expectedTexts": [
+        "而且12月4日还有计算机组成原理的考试"
+      ],
+      "tags": [
+        "date",
+        "exam"
+      ]
+    },
+    {
+      "id": "t05",
+      "split": "test",
+      "query": "明天考什么",
+      "expectedTexts": [
+        "明天计组，今晚别熬太晚哈"
+      ],
+      "tags": [
+        "date",
+        "exam"
+      ]
+    },
+    {
+      "id": "t06",
+      "split": "test",
+      "query": "计组怎么复习",
+      "expectedTexts": [
+        "要我把计组最爱考的那几块给你捋一遍吗，二十分钟能过一轮"
+      ],
+      "tags": [
+        "exam"
+      ]
+    },
+    {
+      "id": "t07",
+      "split": "test",
+      "query": "12月2日有考试吗",
+      "expectedTexts": [
+        "记岔了，那是11月29日说的 12月2日没考试，我瞎操心"
+      ],
+      "tags": [
+        "negation",
+        "date"
+      ]
+    },
+    {
+      "id": "t08",
+      "split": "test",
+      "query": "牛肉是谁",
+      "expectedTexts": [
+        "……你说的牛肉是 Neuro 吧 害我想半天是哪块肉",
+        "对，Neuro，AI 管人那个，我名字对不上号"
+      ],
+      "tags": [
+        "alias"
+      ]
+    },
+    {
+      "id": "t09",
+      "split": "test",
+      "query": "Neuro 是什么",
+      "expectedTexts": [
+        "对，Neuro，AI 管人那个，我名字对不上号"
+      ],
+      "tags": [
+        "alias"
+      ]
+    },
+    {
+      "id": "t10",
+      "split": "test",
+      "query": "博客文章是谁写的",
+      "expectedTexts": [
+        "这可是你自己博客里的 你写的你自己听不懂？"
+      ],
+      "tags": [
+        "blog"
+      ]
+    },
+    {
+      "id": "t11",
+      "split": "test",
+      "query": "你读完我的博客有什么感想",
+      "expectedTexts": [
+        "你读完我的博客有什么感想吗？"
+      ],
+      "tags": [
+        "blog"
+      ]
+    },
+    {
+      "id": "t12",
+      "split": "test",
+      "query": "你之前看我在玩什么游戏",
+      "expectedTexts": [
+        "看到了，使命召唤还开着"
+      ],
+      "tags": [
+        "game"
+      ]
+    },
+    {
+      "id": "t13",
+      "split": "test",
+      "query": "我玩过什么游戏",
+      "expectedTexts": [
+        "看到了，使命召唤还开着"
+      ],
+      "tags": [
+        "game"
+      ]
+    },
+    {
+      "id": "t14",
+      "split": "test",
+      "query": "年轮唱得怎么样",
+      "expectedTexts": [
+        "年轮，那我唱得还行吧"
+      ],
+      "tags": [
+        "sing"
+      ]
+    },
+    {
+      "id": "t15",
+      "split": "test",
+      "query": "年轮和烟花易冷的 source 在哪",
+      "expectedTexts": [
+        "里面只有烟花易冷-source.wav 那几个，年轮水星记雨爱目录下才有 source.wav"
+      ],
+      "tags": [
+        "alias",
+        "sing"
+      ]
+    },
+    {
+      "id": "t16",
+      "split": "test",
+      "query": "你会唱歌吗",
+      "expectedTexts": [
+        "我哪会唱啊"
+      ],
+      "tags": [
+        "sing"
+      ]
+    },
+    {
+      "id": "t17",
+      "split": "test",
+      "query": "龙娘是谁",
+      "expectedTexts": [
+        "记得啦，小克是 Claude，龙娘是 GPT"
+      ],
+      "tags": [
+        "entity"
+      ]
+    },
+    {
+      "id": "t18",
+      "split": "test",
+      "query": "小克是谁",
+      "expectedTexts": [
+        "记得啦，小克是 Claude，龙娘是 GPT"
+      ],
+      "tags": [
+        "entity"
+      ]
+    },
+    {
+      "id": "t19",
+      "split": "test",
+      "query": "我叫什么",
+      "expectedTexts": [
+        "名字：汐珂，别名蓝色大肥鱼，自称「我」。"
+      ],
+      "tags": [
+        "identity"
+      ],
+      "core": true
+    },
+    {
+      "id": "t20",
+      "split": "test",
+      "query": "你是谁",
+      "expectedTexts": [
+        "名字：汐珂，别名蓝色大肥鱼，自称「我」。"
+      ],
+      "tags": [
+        "identity"
+      ],
+      "core": true
+    },
+    {
+      "id": "t21",
+      "split": "test",
+      "query": "学习通那个测验",
+      "expectedTexts": [
+        "看了，是学习通那个章节测验，20题算成绩的 这我真不替你点，替你交就是替你考"
+      ],
+      "tags": [
+        "quiz"
+      ]
+    },
+    {
+      "id": "t22",
+      "split": "test",
+      "query": "买了几盒方便面",
+      "expectedTexts": [
+        "买了两盒方便面"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "t23",
+      "split": "test",
+      "query": "我在吃什么",
+      "expectedTexts": [
+        "正在吃，烧肉饭"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "t24",
+      "split": "test",
+      "query": "下雪了吗",
+      "expectedTexts": [
+        "昨天那点小雪今天化了吧 我这边一整天都在发呆"
+      ],
+      "tags": [
+        "weather"
+      ]
+    },
+    {
+      "id": "t25",
+      "split": "test",
+      "query": "语音服务没起来怎么办",
+      "expectedTexts": [
+        "语音服务没起来 得去语音页把语音包启动一下"
+      ],
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "t26",
+      "split": "test",
+      "query": "表情包为什么这么大",
+      "expectedTexts": [
+        "为什么这个表情包这么大"
+      ],
+      "tags": [
+        "sticker"
+      ]
+    },
+    {
+      "id": "t27",
+      "split": "test",
+      "query": "B站正式会员",
+      "expectedTexts": [
+        "我成B站正式会员了 答题考了60，刚够及格"
+      ],
+      "tags": [
+        "bili"
+      ]
+    },
+    {
+      "id": "t28",
+      "split": "test",
+      "query": "磁盘调度 LOOK 和 CLOOK",
+      "expectedTexts": [
+        "磁盘调度那题，LOOK 和 CLOOK 哈"
+      ],
+      "tags": [
+        "study"
+      ]
+    },
+    {
+      "id": "t29",
+      "split": "test",
+      "query": "人类数学界前景",
+      "expectedTexts": [
+        "数学里一直最贵的是挑问题 AI 把验证弄便宜了，挑问题就更值钱"
+      ],
+      "tags": [
+        "math"
+      ]
+    },
+    {
+      "id": "t30",
+      "split": "test",
+      "query": "入党会议",
+      "expectedTexts": [
+        "下午去复习，晚上开入党会议，刚写完志愿书，披雪而归"
+      ],
+      "tags": [
+        "life"
+      ]
+    },
+    {
+      "id": "h01",
+      "split": "holdout",
+      "query": "大肥鱼是谁",
+      "expectedTexts": [
+        "名字：汐珂，别名蓝色大肥鱼，自称「我」。"
+      ],
+      "tags": [
+        "identity",
+        "alias"
+      ]
+    },
+    {
+      "id": "h02",
+      "split": "holdout",
+      "query": "CLOOK 怎么算",
+      "expectedTexts": [
+        "磁盘调度那题，LOOK 和 CLOOK 哈"
+      ],
+      "tags": [
+        "study"
+      ]
+    },
+    {
+      "id": "h03",
+      "split": "holdout",
+      "query": "烟花易冷 source 在哪个目录",
+      "expectedTexts": [
+        "里面只有烟花易冷-source.wav 那几个，年轮水星记雨爱目录下才有 source.wav"
+      ],
+      "tags": [
+        "sing"
+      ]
+    },
+    {
+      "id": "h04",
+      "split": "holdout",
+      "query": "学习通 20 题",
+      "expectedTexts": [
+        "看了，是学习通那个章节测验，20题算成绩的 这我真不替你点，替你交就是替你考"
+      ],
+      "tags": [
+        "quiz"
+      ]
+    },
+    {
+      "id": "h05",
+      "split": "holdout",
+      "query": "烧肉饭",
+      "expectedTexts": [
+        "正在吃，烧肉饭"
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "h06",
+      "split": "holdout",
+      "query": "小雪化了",
+      "expectedTexts": [
+        "昨天那点小雪今天化了吧 我这边一整天都在发呆"
+      ],
+      "tags": [
+        "weather"
+      ]
+    },
+    {
+      "id": "h07",
+      "split": "holdout",
+      "query": "小鲸鱼围裙",
+      "expectedTexts": [
+        "我那件围裙上还有小鲸鱼的"
+      ],
+      "tags": [
+        "entity"
+      ]
+    },
+    {
+      "id": "h08",
+      "split": "holdout",
+      "query": "AI 创造公开赛",
+      "expectedTexts": [
+        "B站AI创造公开赛"
+      ],
+      "tags": [
+        "bili"
+      ]
+    },
+    {
+      "id": "h09",
+      "split": "holdout",
+      "query": "语音包启动",
+      "expectedTexts": [
+        "语音服务没起来 得去语音页把语音包启动一下"
+      ],
+      "tags": [
+        "voice"
+      ]
+    },
+    {
+      "id": "h10",
+      "split": "holdout",
+      "query": "计组二十分钟复习",
+      "expectedTexts": [
+        "要我把计组最爱考的那几块给你捋一遍吗，二十分钟能过一轮"
+      ],
+      "tags": [
+        "exam"
+      ]
+    }
+  ]
+}

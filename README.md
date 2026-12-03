@@ -46,6 +46,15 @@ npm run consolidate             # 通过服务；服务不在时本地跑
 npm run consolidate -- --day 2026-12-03
 ```
 
+## 检索评估
+
+```bash
+npm run eval                    # test + holdout，三种模式
+npm run eval -- --split holdout
+```
+
+评估集在 `test/eval/cases.json`，基线见 `docs/p2-baseline.md`。
+
 ## 测试
 
 ```bash
