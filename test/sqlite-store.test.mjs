@@ -57,6 +57,28 @@ test('SQLiteStore 写入、幂等、更新、删除', async () => {
   }
 })
 
+test('SQLite touch：记录访问、核心跳过、重开仍在', async () => {
+  const dir = await fixture()
+  let store = await new SQLiteStore({ dir }).open()
+  try {
+    assert.equal(store.get('a').accessCount, 0)
+    assert.equal(await store.touch(['a', 'b']), 1)
+    const touched = store.get('a')
+    assert.equal(touched.accessCount, 1)
+    assert.ok(Date.parse(touched.lastAccessAt) > 0)
+    assert.equal(store.get('b').accessCount, 0)
+  } finally {
+    store.close()
+  }
+  store = await new SQLiteStore({ dir }).open()
+  try {
+    assert.equal(store.get('a').accessCount, 1)
+  } finally {
+    store.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('SQLiteStore 单实例锁', async () => {
   const dir = await fixture()
   const first = await new SQLiteStore({ dir }).open()

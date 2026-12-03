@@ -26,7 +26,8 @@
     "migrate": "node scripts/migrate-sqlite.mjs",
     "export": "node scripts/export-sqlite.mjs",
     "eval": "node scripts/eval-retrieval.mjs",
-    "test": "node --test test/store.test.mjs test/server.test.mjs test/mood.test.mjs test/consolidate.test.mjs test/tokens.test.mjs test/embeddings.test.mjs test/migrate.test.mjs test/sqlite-store.test.mjs test/sqlite-server.test.mjs test/eval-metrics.test.mjs test/view-isolation.test.mjs"
+    "preview:forgetting": "node scripts/preview-forgetting.mjs",
+    "test": "node --test test/store.test.mjs test/server.test.mjs test/mood.test.mjs test/consolidate.test.mjs test/tokens.test.mjs test/embeddings.test.mjs test/migrate.test.mjs test/sqlite-store.test.mjs test/sqlite-server.test.mjs test/eval-metrics.test.mjs test/view-isolation.test.mjs test/strength.test.mjs test/forgetting.test.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.7.5"

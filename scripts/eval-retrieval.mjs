@@ -136,7 +136,7 @@ async function main() {
     const rows = []
     for (const testCase of resolved) {
       const started = performance.now()
-      const body = await request(url, token, `/search?q=${encodeURIComponent(testCase.query)}&limit=10&mode=${mode}`)
+      const body = await request(url, token, `/search?q=${encodeURIComponent(testCase.query)}&limit=10&mode=${mode}&track=0`)
       const ms = performance.now() - started
       const ids = (body.memories || []).map((memory) => memory.id)
       const rank = ids.findIndex((id) => testCase.expectedIds.includes(id)) + 1

@@ -33,6 +33,7 @@ npm run serve        # 默认 ~/.dsh/surfcore/memory-v2，端口 3200
 | `index.jsonl` | 每日索引（关键词、摘要） |
 | `tokens.json` | 关键词倒排 |
 | `embeddings.jsonl` | BGE-small 向量（本地 ONNX） |
+| `settings.json` | 可选；遗忘开关与参数，默认关闭 |
 | `service.token` / `service.url` | 本地接口发现 |
 
 回滚：`npm run export` 导出 DB 到 JSONL，覆盖 `memories.jsonl`，`backend.txt` 写 `jsonl`。
@@ -54,6 +55,14 @@ npm run eval -- --split holdout
 ```
 
 评估集在 `test/eval/cases.json`，基线见 `docs/p2-baseline.md`。
+
+## 遗忘开关（默认关闭）
+
+```bash
+npm run preview:forgetting -- --threshold 20
+```
+
+在 `settings.json` 写 `forgetting.enabled=true` 后重启服务；详见 `docs/p3-forgetting.md`。
 
 ## 测试
 

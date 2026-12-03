@@ -17,6 +17,7 @@ import { loadTokens, searchTokens } from './tokens.mjs'
 import { consolidateAll } from './consolidate.mjs'
 import { loadEmbeddings, searchEmbeddings } from './embeddings.mjs'
 import { embedOne } from './embed.mjs'
+import { loadSettings } from './settings.mjs'
 
 const VERSION = '0.1.0'
 const BODY_LIMIT = 1024 * 1024
@@ -75,6 +76,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
   const authToken = loadToken(dir, token)
   const backend = String(backendOption || resolveBackend(dir)).toLowerCase()
   const store = await openStore({ dir, backend })
+  const settings = loadSettings(dir)
   const metrics = { startedAt: new Date().toISOString(), backend, requests: 0, errors: 0, viewErrors: 0, searchErrors: 0, lastError: null, lastErrorAt: null }
 
   const server = http.createServer(async (req, res) => {
@@ -84,7 +86,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
 
     try {
       if (pathname === '/health') {
-        send(res, 200, { ok: true, version: VERSION, size: store.size, errors: store.errors.length, metrics })
+        send(res, 200, { ok: true, version: VERSION, size: store.size, errors: store.errors.length, metrics, forgetting: settings.forgetting })
         return
       }
 
@@ -124,7 +126,14 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         if (req.method === 'GET') {
           const memory = store.get(id)
           if (!memory) return send(res, 404, { ok: false, code: 'not_found', error: '没有这条记忆' })
-          send(res, 200, { ok: true, memory })
+          if (settings.forgetting.enabled && url.searchParams.get('track') !== '0') {
+            try { await store.touch([id]) } catch (error) {
+              metrics.errors += 1
+              metrics.lastError = 'touch: ' + String(error?.message ?? error)
+              metrics.lastErrorAt = new Date().toISOString()
+            }
+          }
+          send(res, 200, { ok: true, memory: store.get(id) })
           return
         }
         if (req.method === 'PATCH') {
@@ -152,6 +161,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         const query = String(url.searchParams.get('q') || url.searchParams.get('query') || '').trim()
         const limit = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 10))
         const requestedMode = String(url.searchParams.get('mode') || 'hybrid').toLowerCase()
+        const track = url.searchParams.get('track') !== '0'
         const mode = ['hybrid', 'keyword', 'vector'].includes(requestedMode) ? requestedMode : 'hybrid'
         const tokens = loadTokens(dir)
         const tokenHits = searchTokens(tokens, query, { limit: limit * 3 })
@@ -199,10 +209,19 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
             .slice(0, limit)
         }
         const memories = hits.map((hit) => store.get(hit.id)).filter(Boolean)
+        let tracked = 0
+        if (settings.forgetting.enabled && track) {
+          try { tracked = await store.touch(hits.map((hit) => hit.id)) } catch (error) {
+            metrics.errors += 1
+            metrics.lastError = 'touch: ' + String(error?.message ?? error)
+            metrics.lastErrorAt = new Date().toISOString()
+          }
+        }
         send(res, 200, {
           ok: true,
           query,
           mode,
+          tracked,
           tokenCount: Object.keys(tokens).length,
           embeddingCount: embeddingMap.size,
           embedError,
@@ -251,7 +270,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
           const hits = (focused.length ? focused : ranked).slice(0, Math.min(limit, 15))
           recall = hits.map((hit) => store.get(hit.id)).filter((m) => m && (!conversation || !m.conversation || m.conversation === conversation))
         }
-        const view = buildView(store, { conversation, query: recall.length ? '' : query, limit: recall.length ? recall.length : limit, recall })
+        const view = buildView(store, { conversation, query: recall.length ? '' : query, limit: recall.length ? recall.length : limit, recall, forgetting: settings.forgetting })
         send(res, 200, { ok: true, ...view })
         return
       }

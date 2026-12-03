@@ -81,6 +81,8 @@ export function normalizeMemory(input = {}, now = Date.now()) {
   const createdAt = parseTime(input.createdAt) ?? now
   const updatedAt = parseTime(input.updatedAt) ?? createdAt
   const weight = clampWeight(input.weight, alwaysRecall ? 100 : AUTHORITY_WEIGHT[authority])
+  const lastAccessMs = parseTime(input.lastAccessAt) ?? saidAtMs
+  const accessCount = Math.max(0, Math.round(Number(input.accessCount) || 0))
 
   return {
     id,
@@ -96,6 +98,8 @@ export function normalizeMemory(input = {}, now = Date.now()) {
     conversation,
     createdAt: iso(createdAt),
     updatedAt: iso(updatedAt),
+    lastAccessAt: iso(lastAccessMs),
+    accessCount,
   }
 }
 
@@ -197,6 +201,23 @@ export class MemoryStore {
       this.memories.delete(key)
       this.#rewrite()
       return true
+    })
+  }
+
+  /** 显式检索命中后记录访问；核心记忆不参与衰减，跳过。 */
+  async touch(ids = [], at = Date.now()) {
+    return this.#run(() => {
+      const when = iso(parseTime(at) ?? Date.now())
+      let changed = 0
+      for (const id of ids) {
+        const memory = this.memories.get(String(id))
+        if (!memory || memory.alwaysRecall) continue
+        memory.lastAccessAt = when
+        memory.accessCount = Math.max(0, Number(memory.accessCount) || 0) + 1
+        changed += 1
+      }
+      if (changed) this.#rewrite()
+      return changed
     })
   }
 

@@ -47,6 +47,8 @@ function rowToMemory(row) {
     conversation: row.conversation ?? '',
     createdAt: new Date(createdAt).toISOString(),
     updatedAt: new Date(updatedAt).toISOString(),
+    lastAccessAt: row.last_access_at ? new Date(Number(row.last_access_at)).toISOString() : '',
+    accessCount: Number(row.access_count) || 0,
   }
 }
 
@@ -186,6 +188,24 @@ export class SQLiteStore {
     })
   }
 
+  /** 显式检索命中后记录访问；核心记忆不参与衰减，跳过。 */
+  async touch(ids = [], at = Date.now()) {
+    return this.#run(() => {
+      const ms = parseTime(at) ?? Date.now()
+      const stmt = this.db.prepare('UPDATE memories SET last_access_at = ?, access_count = access_count + 1 WHERE id = ? AND always_recall = 0')
+      let changed = 0
+      this.db.exec('BEGIN')
+      try {
+        for (const id of ids) changed += Number(stmt.run(ms, String(id)).changes) || 0
+        this.db.exec('COMMIT')
+      } catch (error) {
+        try { this.db.exec('ROLLBACK') } catch {}
+        throw error
+      }
+      return changed
+    })
+  }
+
   #run(task) {
     const next = this.chain.then(task, task)
     this.chain = next.catch(() => {})
@@ -213,8 +233,8 @@ export class SQLiteStore {
       memory.conversation,
       parseTime(memory.createdAt),
       parseTime(memory.updatedAt),
-      null,
-      0,
+      parseTime(memory.lastAccessAt),
+      memory.accessCount ?? 0,
       0,
     )
   }

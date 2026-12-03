@@ -8,6 +8,7 @@
  *   - 不在视图里制造摘要或事实
  */
 import { KIND } from './store.mjs'
+import { isCold } from './strength.mjs'
 
 const SPEAKER_LABEL = { owner: '主人', self: '她', third: '第三方' }
 const DEFAULT_MAX_CHARS = 2400
@@ -72,18 +73,20 @@ function scoreMemory(memory, terms) {
   return score
 }
 
-export function buildView(store, { conversation = '', query = '', limit = 20, maxChars = DEFAULT_MAX_CHARS, recall = [] } = {}) {
+export function buildView(store, { conversation = '', query = '', limit = 20, maxChars = DEFAULT_MAX_CHARS, recall = [], forgetting = null } = {}) {
   const all = store.list({ limit: 100000 })
+  const forgettingOn = forgetting?.enabled === true
+  const cold = (memory) => forgettingOn && isCold(memory, forgetting)
   const core = all
     .filter((m) => m.alwaysRecall)
     .sort((a, b) => (Number(b.weight) || 0) - (Number(a.weight) || 0))
 
-  let pool = all.filter((m) => !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY)
+  let pool = all.filter((m) => !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && !cold(m))
   if (conversation) {
     pool = pool.filter((m) => !m.conversation || m.conversation === conversation)
   }
 
-  const recallList = (Array.isArray(recall) ? recall : []).filter((m) => m && !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY)
+  const recallList = (Array.isArray(recall) ? recall : []).filter((m) => m && !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && !cold(m))
   const recallIds = new Set(recallList.map((m) => m.id))
   let rest = pool.filter((m) => !recallIds.has(m.id))
 
@@ -123,6 +126,13 @@ export function buildView(store, { conversation = '', query = '', limit = 20, ma
   return {
     text: `${lines.length ? `${HEADER}\n` : ''}${body}\n\n${FOOTER}${dateHint() ? `\n${dateHint()}` : ''}`,
     memoryIds: ids,
-    stats: { core: core.length, recalled: count, chars: body.length + FOOTER.length },
+    stats: {
+      core: core.length,
+      recalled: count,
+      chars: body.length + FOOTER.length,
+      coldExcluded: forgettingOn
+        ? all.filter((m) => !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && cold(m)).length
+        : 0,
+    },
   }
 }

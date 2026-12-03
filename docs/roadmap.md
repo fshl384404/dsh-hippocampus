@@ -1,6 +1,6 @@
 # 记忆系统分阶段计划
 
-> 2026-12-03 建立；P0 已完成；P1 SQLite 迁移与切换已完成；P2 检索基线已完成（见 surfcore/docs/cases/2026-12-03-memory-p0.md、...-p1.md，docs/p2-baseline.md）。原则：一次只切一条垂直切片；行为不变的改动优先；每阶段有验收、回滚、止损。
+> 2026-12-03 建立；P0 已完成；P1 SQLite 迁移与切换已完成；P2 检索基线已完成；P3 强度/遗忘已实现、默认关闭（见 surfcore/docs/cases/2026-12-03-memory-p0.md、...-p1.md、...-p2.md、...-p3.md，docs/p2-baseline.md、docs/p3-forgetting.md）。原则：一次只切一条垂直切片；行为不变的改动优先；每阶段有验收、回滚、止损。
 
 ## 总原则
 
@@ -124,6 +124,17 @@
 回滚：关开关，字段保留。
 
 时间盒：一个工作会话。
+
+**状态：2026-12-03 已实现，默认关闭。**
+
+- `src/strength.mjs`：`weight * 2^(-ageDays/30)`；`alwaysRecall` 豁免
+- `settings.json`：默认 `enabled:false`，`halfLifeDays:30`，`coldThreshold:10`
+- `/search` 与单条 `GET` 才 touch；`/view` 不 touch；评估固定 `track=0`
+- 视图过滤冷记忆；`stats.coldExcluded`
+- 预览：`npm run preview:forgetting -- --threshold 20`
+- 当前 942 条：阈值 10 冷 0，阈值 20 冷 461
+- 单测 40/40；P2 基线不变
+- 未开启：阈值由用户决定
 
 ## P4 中间视图（开关）
 
