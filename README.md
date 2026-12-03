@@ -9,6 +9,11 @@ SurfCore 的记忆服务 + DSH 工具适配器。目标是**一个写者、一�
 
 设计文档见 [`docs/design.md`](docs/design.md)。
 
+风险登记与分阶段计划：
+
+- [`docs/risk-register.md`](docs/risk-register.md)
+- [`docs/roadmap.md`](docs/roadmap.md)
+
 ## 运行
 
 ```bash
