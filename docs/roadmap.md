@@ -184,14 +184,15 @@
 
 时间盒：一个工作会话。
 
-**状态：2026-12-03 读取路径已接，待真实 B站 唤醒验证；旧文件未删。**
+**状态：2026-12-04 读取路径已接；旧记忆卡取消；B站 坏会话已退役；等 DSH 重启验证新会话。**
 
 - `scheduler.promptBili` → `memory-service.refreshView('bili')`；`memory.biliServiceView` 默认 true
-- `memoryCardBlockForBili` 在 service 开启时不读旧 prompt-bili；关闭时回退旧路径
-- 旧 `bili-memory.json` 迁移脚本：`surfcore/scripts/migrate-bili-memory.mjs`；`conversation=bili` 2 条
-- 验证：`/view?conversation=bili` 含公开见闻、无 QQ 私聊；迁移幂等
-- 待办：重启 DSH → 触发 B站 唤醒 → 再归档旧文件
-- 旁路：看门狗电池设置已修
+- 旧记忆卡：`memoryCard.enabled=false`；bridge 删除旧 prompt/group 回退，只读 service `cachedView`；旧文件冻结
+- B站 坏会话：`lastTurnEnd=blocked`；旧 session 已备份到 `_quarantine/bili-session-blocked-20261204-122557/` 并移走
+- B站 新见闻 outbox：`src/bili-memory-outbox.js`、`scripts/bili-outbox.mjs`；bridge/watchdog 每 5 分钟 sync+flush；幂等
+- 验证：`/view?conversation=bili` 含公开见闻、无 QQ 私聊；outbox pending=0
+- 待办：重启 DSH → 新 B站 会话 → 验证 prompt；再归档旧文件
+- 桥接当前 DSH 事件流 403，需另查 CLI 连接
 
 ## P6 可选优化
 
