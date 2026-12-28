@@ -93,7 +93,7 @@ export class SQLiteStore {
     return rowToMemory(this.db.prepare('SELECT * FROM memories WHERE id = ?').get(String(id)))
   }
 
-  list({ limit = 100, since = null, kind = null } = {}) {
+  list({ limit = 100, since = null, kind = null, offset = 0 } = {}) {
     if (!this.db) return []
     const where = []
     const params = []
@@ -108,8 +108,8 @@ export class SQLiteStore {
         params.push(t)
       }
     }
-    const sql = `SELECT * FROM memories ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY said_at DESC LIMIT ?`
-    params.push(Math.max(0, Number(limit) || 0))
+    const sql = `SELECT * FROM memories ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY said_at DESC, id DESC LIMIT ? OFFSET ?`
+    params.push(Math.max(0, Number(limit) || 0), Math.max(0, Number(offset) || 0))
     return this.db.prepare(sql).all(...params).map(rowToMemory)
   }
 

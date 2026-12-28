@@ -40,12 +40,19 @@ export function tokenize(text) {
   return [...out]
 }
 
+const tokenCache = new Map()
+
 export function loadTokens(dir) {
   const file = tokensFile(dir)
-  if (!fs.existsSync(file)) return {}
+  let stat = null
+  try { stat = fs.statSync(file) } catch { return {} }
+  const hit = tokenCache.get(file)
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.tokens
   try {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'))
-    return data && typeof data.tokens === 'object' ? data.tokens : {}
+    const tokens = data && typeof data.tokens === 'object' ? data.tokens : {}
+    tokenCache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, tokens })
+    return tokens
   } catch {
     return {}
   }
@@ -61,6 +68,10 @@ export function saveTokens(dir, tokens) {
     fs.copyFileSync(tmp, file)
     fs.unlinkSync(tmp)
   }
+  try {
+    const stat = fs.statSync(file)
+    tokenCache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, tokens })
+  } catch { tokenCache.delete(file) }
 }
 
 export function addMemoryToTokens(tokens, memory) {

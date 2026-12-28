@@ -1,0 +1,2487 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-28T12:56:20.334Z",
+  "service": "http://127.0.0.1:3200",
+  "memories": 3034,
+  "k": 5,
+  "core": {
+    "cases": 0,
+    "covered": 0,
+    "uncovered": []
+  },
+  "missing": 0,
+  "missingCases": [],
+  "summary": {
+    "keyword": {
+      "test": {
+        "cases": 31,
+        "recallAt5": 0.5161290322580645,
+        "mrr": 0.3745519713261649,
+        "top1": 0.25806451612903225,
+        "p50": 9.360099999999989,
+        "p95": 13.022199999999998
+      },
+      "holdout": {
+        "cases": 9,
+        "recallAt5": 0.8888888888888888,
+        "mrr": 0.8333333333333334,
+        "top1": 0.7777777777777778,
+        "p50": 8.394000000000005,
+        "p95": 9.538499999999999
+      }
+    },
+    "vector": {
+      "test": {
+        "cases": 31,
+        "recallAt5": 0.6774193548387096,
+        "mrr": 0.5204301075268817,
+        "top1": 0.41935483870967744,
+        "p50": 55.513000000000034,
+        "p95": 80.16989999999987
+      },
+      "holdout": {
+        "cases": 9,
+        "recallAt5": 0.8888888888888888,
+        "mrr": 0.7592592592592593,
+        "top1": 0.6666666666666666,
+        "p50": 56.632500000000164,
+        "p95": 77.47330000000011
+      }
+    },
+    "hybrid": {
+      "test": {
+        "cases": 31,
+        "recallAt5": 0.6774193548387096,
+        "mrr": 0.5560035842293907,
+        "top1": 0.45161290322580644,
+        "p50": 58.70430000000033,
+        "p95": 72.59640000000036
+      },
+      "holdout": {
+        "cases": 9,
+        "recallAt5": 0.8888888888888888,
+        "mrr": 0.8888888888888888,
+        "top1": 0.8888888888888888,
+        "p50": 66.0594000000001,
+        "p95": 91.76689999999962
+      }
+    }
+  },
+  "results": {
+    "keyword": [
+      {
+        "id": "t01",
+        "query": "我周一那天考试科目是什么",
+        "expectedIds": [
+          "49fe4129-e913-4103-b505-6e4c735fd40c"
+        ],
+        "topIds": [
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "18c526ac-dbe2-4127-952b-9376aa2ec79e",
+          "449930b0-38fd-4b96-a8f8-cb5f0488188f",
+          "f69ab549-9be2-48ca-a134-d2b37a156e1a",
+          "e1e141fa-c427-4b58-a693-bcbdf6477d60",
+          "5ab63f63-e606-4306-9786-791bae1fe0f5",
+          "a7e6e3b9-59f2-45d4-a6af-f80ec1b0fc57",
+          "d3ebabe2-b266-47d1-8b89-9726d7245498",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "bd6259b9-9db4-4d9c-9d71-100222216649"
+        ],
+        "firstRank": null,
+        "ms": 13.022199999999998
+      },
+      {
+        "id": "t02",
+        "query": "11月30日几点考试",
+        "expectedIds": [
+          "4771c18f-c12f-4050-8b35-cf769f5b6295"
+        ],
+        "topIds": [],
+        "firstRank": null,
+        "ms": 10.339999999999975
+      },
+      {
+        "id": "t03",
+        "query": "11月30日考得怎么样",
+        "expectedIds": [
+          "86ad3a10-dcbf-4108-9384-01453140a0a7"
+        ],
+        "topIds": [],
+        "firstRank": null,
+        "ms": 10.042699999999968
+      },
+      {
+        "id": "t04",
+        "query": "12月4日还有什么考试",
+        "expectedIds": [
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265"
+        ],
+        "topIds": [],
+        "firstRank": null,
+        "ms": 9.305200000000013
+      },
+      {
+        "id": "t05",
+        "query": "明天考什么",
+        "expectedIds": [
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f"
+        ],
+        "topIds": [
+          "449930b0-38fd-4b96-a8f8-cb5f0488188f",
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "18c526ac-dbe2-4127-952b-9376aa2ec79e"
+        ],
+        "firstRank": null,
+        "ms": 9.300600000000031
+      },
+      {
+        "id": "t06",
+        "query": "计组怎么复习",
+        "expectedIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "topIds": [
+          "16221acd-8c3c-467c-9c0f-66ab4717b9a2",
+          "738236aa-b39e-4dd6-b888-8cbbcd819de8",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "8464db34-6112-42a1-8c00-8343ff67e61c",
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "752b76d2-e392-4a92-b68c-3909f588d9f9",
+          "a3d4f443-8134-4e55-8684-36b643219f67",
+          "39e26fdf-c669-4fbe-9c29-26d744a972a0",
+          "bac1f12e-d077-459e-9a81-458f3298f24c"
+        ],
+        "firstRank": 4,
+        "ms": 9.045799999999986
+      },
+      {
+        "id": "t07",
+        "query": "12月2日有考试吗",
+        "expectedIds": [
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0"
+        ],
+        "topIds": [],
+        "firstRank": null,
+        "ms": 6.784600000000012
+      },
+      {
+        "id": "t08",
+        "query": "牛肉是谁",
+        "expectedIds": [
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "b1533ad8-5474-4968-afaf-825c1b986b92"
+        ],
+        "topIds": [
+          "e9fc948d-a192-4fb5-8d2a-0f59357d4ec7",
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "639dc001-e44b-4b55-baa1-c7d4304159e9",
+          "4ac9cd15-a1fb-4a05-881e-713ea841dad3",
+          "80e2d22d-2695-4d29-9c82-9e8d9d757fce",
+          "3de064a2-1108-4cce-93fd-6e2e9fb8404e",
+          "9643f365-b4c4-4aed-98c9-94d4c02d8a68",
+          "602a8897-fb5f-41e2-8947-0fab2d8683ba",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "389fa27a-d3aa-4242-b328-e0b1198e1191"
+        ],
+        "firstRank": 2,
+        "ms": 9.981200000000001
+      },
+      {
+        "id": "t09",
+        "query": "Neuro 是什么",
+        "expectedIds": [
+          "b1533ad8-5474-4968-afaf-825c1b986b92"
+        ],
+        "topIds": [
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "b1533ad8-5474-4968-afaf-825c1b986b92",
+          "29d33060-d9e2-421a-9630-55c0fa5e065b",
+          "b51edf77-2652-4859-98e1-1920c4f34051",
+          "239418c8-a7b8-44d1-81d9-6d870a45d373",
+          "d47bfb3d-5f5e-44fe-9f08-85ee0f38e7d3",
+          "baa9394f-8a50-4ac7-930c-35154630641b",
+          "26d42c40-3749-4ceb-9c74-e876e80976a2",
+          "c3791f2a-6063-4042-b5bf-95705fc8e13c",
+          "9368d18c-7d88-4cd2-a89b-073348aa97b0"
+        ],
+        "firstRank": 2,
+        "ms": 9.28630000000004
+      },
+      {
+        "id": "t10",
+        "query": "博客文章是谁写的",
+        "expectedIds": [
+          "d03bfb1b-725b-4d47-a357-283335df5a94"
+        ],
+        "topIds": [
+          "8957a2f0-1e82-41a1-8017-16edce4cf6ea",
+          "d03bfb1b-725b-4d47-a357-283335df5a94",
+          "9d8e3378-07e4-4e23-af43-85dd747714ff",
+          "1daac5d0-ded0-4439-99da-f7394bf20edd",
+          "35520714-5c61-4d78-b5db-6f09f2945800",
+          "7beef0e9-8eec-4c24-a4c6-67e3058ce8b3",
+          "aee1c785-66dd-4a3a-a8a4-e0f5d4e1c96d",
+          "602a8897-fb5f-41e2-8947-0fab2d8683ba",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "389fa27a-d3aa-4242-b328-e0b1198e1191"
+        ],
+        "firstRank": 2,
+        "ms": 9.504500000000007
+      },
+      {
+        "id": "t11",
+        "query": "你读完我的博客有什么感想",
+        "expectedIds": [
+          "1daac5d0-ded0-4439-99da-f7394bf20edd"
+        ],
+        "topIds": [
+          "1daac5d0-ded0-4439-99da-f7394bf20edd",
+          "35520714-5c61-4d78-b5db-6f09f2945800",
+          "55331710-10b2-4d8a-adf3-27bf8b395420",
+          "f60d749e-d68a-4e44-bff7-20a7f3a3bc60",
+          "55001dca-8c7b-4a83-82ed-be8f9e6311c0",
+          "c8f26665-f65a-47bf-9261-29a5462570fc",
+          "7beef0e9-8eec-4c24-a4c6-67e3058ce8b3",
+          "c57adcdc-7974-4354-b5b9-025514345850",
+          "82c3c8be-40af-4828-9890-5ccada397d5e",
+          "ef49b22d-c680-45ca-83ab-d3558816ca82"
+        ],
+        "firstRank": 1,
+        "ms": 7.82770000000005
+      },
+      {
+        "id": "t12",
+        "query": "你之前看我在玩什么游戏",
+        "expectedIds": [
+          "4772e196-9fce-4698-8bd3-3e814ed5eafb"
+        ],
+        "topIds": [
+          "d7c070d2-653d-48b7-a2b8-ad1e3018b695",
+          "88f7e77f-c0a2-4c8c-b31f-5e27aa9729bc",
+          "f894d2b6-8b27-4cff-b5d5-c393d0e63a13",
+          "b3dac284-25df-43ee-8fbd-fe9aac1c7dcb",
+          "9a44a1d3-3773-4787-8830-48716694dc7e",
+          "a54d1a01-24fb-411d-95c2-dfa7b87d29a0",
+          "31b2ad48-3222-4d4a-9b2d-be0abaecd791",
+          "f8c5c11c-daa2-417c-bd57-c5d968ab5cdd",
+          "710b0aaa-d5b8-436c-a4b4-0f5ff433e798",
+          "759a386b-2230-4f17-ab78-4a9234880689"
+        ],
+        "firstRank": null,
+        "ms": 8.26279999999997
+      },
+      {
+        "id": "t13",
+        "query": "我玩过什么游戏",
+        "expectedIds": [
+          "4772e196-9fce-4698-8bd3-3e814ed5eafb"
+        ],
+        "topIds": [
+          "759a386b-2230-4f17-ab78-4a9234880689",
+          "fd08d784-3a29-4242-8aff-8703418e46fb",
+          "80ac1dc5-25c1-4ba4-af4a-bf56d35a9b9a",
+          "f8c5c11c-daa2-417c-bd57-c5d968ab5cdd",
+          "710b0aaa-d5b8-436c-a4b4-0f5ff433e798",
+          "d7c070d2-653d-48b7-a2b8-ad1e3018b695",
+          "e3bac325-66ce-4ac7-bfb3-ddb9f864d592",
+          "032f5326-6657-4529-b7dd-f2387dfac32d",
+          "1b6a387b-94a7-43bf-aa44-1ff258d4d95d",
+          "fea39b86-7f7d-4be0-b979-fa366a0ffaa2"
+        ],
+        "firstRank": null,
+        "ms": 8.751300000000015
+      },
+      {
+        "id": "t14",
+        "query": "年轮唱得怎么样",
+        "expectedIds": [
+          "96888414-a153-449a-8ecd-0054d3f6e38f"
+        ],
+        "topIds": [
+          "fd778890-7486-40a7-8776-bf56187720cd",
+          "96888414-a153-449a-8ecd-0054d3f6e38f",
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "bf4de7ae-ee94-41e5-a6ae-97b942e995ca",
+          "d322ce91-9259-4214-af83-fd503176d000",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "d038b9e0-9abf-4859-bd8c-56b68e354029",
+          "1db06d38-12a4-4334-9190-7ace5d6c7208",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833"
+        ],
+        "firstRank": 2,
+        "ms": 10.033400000000029
+      },
+      {
+        "id": "t15",
+        "query": "年轮和烟花易冷的 source 在哪",
+        "expectedIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3"
+        ],
+        "topIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "bf4de7ae-ee94-41e5-a6ae-97b942e995ca",
+          "96888414-a153-449a-8ecd-0054d3f6e38f",
+          "d322ce91-9259-4214-af83-fd503176d000",
+          "ae38cf50-c423-4e2e-ac64-664723b73a0f",
+          "823b8758-11ca-42bb-ae89-17dc6df63e5f",
+          "e09c3208-1c6d-4ed7-80be-78698f5f6027",
+          "41a3e410-a802-41b9-adbb-fa61ce4e8e9f",
+          "24935cb1-f1d3-4fe9-9899-4441cf1efd0c"
+        ],
+        "firstRank": 1,
+        "ms": 9.63639999999998
+      },
+      {
+        "id": "t16",
+        "query": "你会唱歌吗",
+        "expectedIds": [
+          "e1a102dd-436b-4653-9c4d-0d5c84aa235f"
+        ],
+        "topIds": [
+          "b03a45e4-d873-4bb3-aacd-89bf7cea7caa",
+          "9d8e3378-07e4-4e23-af43-85dd747714ff",
+          "38ad74be-26f6-4681-9c7d-4c0a99e647d9",
+          "5b3b7ba5-243d-43d4-a464-4b535d212cf6",
+          "25f16740-f47e-4772-8934-be6c4ae2326d",
+          "82bdf451-cd6a-410a-9ec7-ff71208b5c9a",
+          "1941f615-7dd7-4967-9d3f-c964f9ad0dbb",
+          "9e9f2d83-6025-4239-a8d4-fdfe97e9601f",
+          "456d12f1-8399-41ae-b9a9-cb9c254e1938",
+          "0e9b0158-579d-43d8-9183-82fe135764d2"
+        ],
+        "firstRank": null,
+        "ms": 10.34979999999996
+      },
+      {
+        "id": "t17",
+        "query": "龙娘是谁",
+        "expectedIds": [
+          "50092023-4e5e-4444-8f70-8a1462388011"
+        ],
+        "topIds": [
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "389fa27a-d3aa-4242-b328-e0b1198e1191",
+          "b51edf77-2652-4859-98e1-1920c4f34051",
+          "eab4e355-2e0a-452e-9c3c-e8e7940333c0",
+          "57edcd02-6f34-4404-bb77-4599f82f0f7b",
+          "50092023-4e5e-4444-8f70-8a1462388011",
+          "0c2abe33-f650-4da7-860e-4ad829f5fb24",
+          "0d29b60a-80b8-421c-a072-edd8ff079501",
+          "ce52f771-014e-4826-92fd-44cc6931782d",
+          "d9e58659-aa09-445c-8807-ff0d82014977"
+        ],
+        "firstRank": 6,
+        "ms": 8.856600000000014
+      },
+      {
+        "id": "t18",
+        "query": "小克是谁",
+        "expectedIds": [
+          "50092023-4e5e-4444-8f70-8a1462388011"
+        ],
+        "topIds": [
+          "db731878-9df7-4c85-9bfd-1699cea8767f",
+          "eab4e355-2e0a-452e-9c3c-e8e7940333c0",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "50092023-4e5e-4444-8f70-8a1462388011",
+          "0c2abe33-f650-4da7-860e-4ad829f5fb24",
+          "d9e58659-aa09-445c-8807-ff0d82014977",
+          "8d6293ad-7f9e-40c4-8971-1496ee726472",
+          "f17537ad-0d6f-44a4-896b-70a54c9b0cad",
+          "19c3183a-b655-48c7-a85b-30f1ef98749d",
+          "fdd34e03-6cbf-4d80-89f3-5d0d092ef9bf"
+        ],
+        "firstRank": 4,
+        "ms": 9.4606
+      },
+      {
+        "id": "t21",
+        "query": "学习通那个测验",
+        "expectedIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c"
+        ],
+        "topIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c",
+          "78406426-ff54-4ea6-a961-534a2e710a26",
+          "1844974a-55a3-4403-a4d9-b33f7027cf9c",
+          "0523adeb-ca95-48bd-b997-36a3fda2eb0a",
+          "e465c59f-9060-466b-8d09-a02fd42356d9",
+          "96ebaf7b-74bc-44d4-a584-6785caf9ccd8"
+        ],
+        "firstRank": 1,
+        "ms": 8.91760000000005
+      },
+      {
+        "id": "t22",
+        "query": "买了几盒方便面",
+        "expectedIds": [
+          "9dc4cfab-34e5-4b62-8304-f499569075f8"
+        ],
+        "topIds": [
+          "9dc4cfab-34e5-4b62-8304-f499569075f8",
+          "b88fc866-a339-4054-b96f-a5bfe2a15e02",
+          "a703140a-118b-41da-aa00-71cdc1ce9f1b",
+          "2b47e531-0cab-4100-a6c4-c38ad7f1a735",
+          "b1bcf114-3ddd-4741-a653-3a0c686f34b7",
+          "42fba7bd-ce30-49fc-bda7-f9e2df7745a7",
+          "a523d41b-63a8-4826-98dd-d96319238b6b",
+          "c8f26665-f65a-47bf-9261-29a5462570fc"
+        ],
+        "firstRank": 1,
+        "ms": 9.390999999999963
+      },
+      {
+        "id": "t23",
+        "query": "我在吃什么",
+        "expectedIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6"
+        ],
+        "topIds": [
+          "9d9554e8-ab27-492b-952a-b9a4ff58fcd8",
+          "1d377c9a-ad86-4e9e-91af-c0d9869bbea4",
+          "2ac19fb2-2a4f-442a-9dbc-d19e96d286df",
+          "8582bfbf-9fc0-4246-b368-5a79f2309801",
+          "82bdf451-cd6a-410a-9ec7-ff71208b5c9a",
+          "a568fe0c-121a-40db-936a-0854e689b8ee",
+          "86eb6046-e920-4b4c-b4d5-03b30dce4af3",
+          "24357860-b202-4e1a-bc58-e48393a47ee3",
+          "f8a9a9ed-db0d-420e-862b-0ed73a01ea5c",
+          "321f7382-3113-43f9-937e-9f271db6dae8"
+        ],
+        "firstRank": null,
+        "ms": 9.562099999999987
+      },
+      {
+        "id": "t24",
+        "query": "下雪了吗",
+        "expectedIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1"
+        ],
+        "topIds": [
+          "4482ed76-8f46-4e6b-927f-57fc77448d59",
+          "c8bfbaa8-b6ee-4b98-a34d-35fbd1e73863",
+          "b809f218-6e8a-41f8-975e-56e7a8f53615",
+          "49aa35ef-7826-4050-861c-6300bd9b800e",
+          "38fab0f5-a05d-4811-adfc-b0d2bd42a963",
+          "e5c5c589-78cd-42cf-aaff-2cb17839350c",
+          "38ad74be-26f6-4681-9c7d-4c0a99e647d9",
+          "f6e32f23-d514-4ef5-885f-ac5f98f6020f",
+          "3cf70805-e90c-44f1-9782-a3a518d05060",
+          "a15c79c2-d12b-4681-87e8-0dacc278093f"
+        ],
+        "firstRank": null,
+        "ms": 9.795500000000061
+      },
+      {
+        "id": "t25",
+        "query": "语音服务没起来怎么办",
+        "expectedIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0"
+        ],
+        "topIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0",
+          "8a0f8c61-b032-4dab-87e3-6d9aff7bff84",
+          "d198fe23-aae1-4eec-ad1a-dad781e88c32",
+          "9610d752-04b4-45cc-9f10-8ef9d5f5ec33",
+          "b4860eb2-2f86-4a51-8922-fee9f4f114d5",
+          "8ef0fe69-99c8-412d-a932-75dc788c4769",
+          "2799cd1a-18e3-4f3f-afe3-29777600c765",
+          "0c0aab8b-a080-4473-8c14-7db09d777625",
+          "d8abe2cb-537f-4091-a88a-284fc3ac6797",
+          "69792894-6ef9-49c3-92e9-5facc7a9c4d8"
+        ],
+        "firstRank": 1,
+        "ms": 7.556699999999978
+      },
+      {
+        "id": "t26",
+        "query": "表情包为什么这么大",
+        "expectedIds": [
+          "3abf400a-6eb0-4cef-add2-06d02f72c94f"
+        ],
+        "topIds": [
+          "3abf400a-6eb0-4cef-add2-06d02f72c94f",
+          "aeec3d7c-4dc6-4da6-8fb4-90b52edbea58",
+          "0ee0bce2-0650-49da-8810-83cb86546fcc",
+          "a3f01859-3393-4e9b-97fe-645e394423da",
+          "a08e298c-49a6-4ec2-9f59-2e8f296a5222",
+          "38ad74be-26f6-4681-9c7d-4c0a99e647d9",
+          "25f16740-f47e-4772-8934-be6c4ae2326d",
+          "c7d64090-7876-4fb1-9f42-6b69099eb109",
+          "c0b0a6f4-cbd3-41eb-8657-50fe5569f977",
+          "4fda21e3-467c-4c87-888c-47e2679565cc"
+        ],
+        "firstRank": 1,
+        "ms": 11.254500000000007
+      },
+      {
+        "id": "t27",
+        "query": "B站正式会员",
+        "expectedIds": [
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff"
+        ],
+        "topIds": [],
+        "firstRank": null,
+        "ms": 8.913900000000012
+      },
+      {
+        "id": "t28",
+        "query": "磁盘调度 LOOK 和 CLOOK",
+        "expectedIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac"
+        ],
+        "topIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac",
+          "c586c3ff-1f07-48f6-b996-8d141cec3240",
+          "350380a8-def8-42a9-b022-8ecc7047c4de",
+          "44d6696d-1550-4da6-b02f-ffef7a8515c4",
+          "bbd1ca07-94b7-4935-8857-5e667261bb7d",
+          "6050f8e6-3130-4208-b2d8-ebb5147ba5e6",
+          "61619743-eb83-4c27-b5c8-a1521bbed332",
+          "a6cc0c4f-b8a8-4872-91fc-bc7adbfaa0c0",
+          "f9b6165a-5750-4e1d-8b17-077b5dcb40d1"
+        ],
+        "firstRank": 1,
+        "ms": 48.51640000000009
+      },
+      {
+        "id": "t29",
+        "query": "人类数学界前景",
+        "expectedIds": [
+          "4d502172-3b3d-4e03-b0a2-996e59cebdd9"
+        ],
+        "topIds": [
+          "24935cb1-f1d3-4fe9-9899-4441cf1efd0c",
+          "0c2abe33-f650-4da7-860e-4ad829f5fb24",
+          "c586c3ff-1f07-48f6-b996-8d141cec3240",
+          "39648c25-7e84-44fa-8b8e-20b4c1c0c2bd",
+          "475b06bb-edc1-4b49-a2f6-c3aa9efc687d",
+          "e465c59f-9060-466b-8d09-a02fd42356d9",
+          "c7d64090-7876-4fb1-9f42-6b69099eb109",
+          "bili:bv:BV1ZEyUz8E16",
+          "4d502172-3b3d-4e03-b0a2-996e59cebdd9"
+        ],
+        "firstRank": 9,
+        "ms": 9.747099999999932
+      },
+      {
+        "id": "t30",
+        "query": "入党会议",
+        "expectedIds": [
+          "d164669b-5e6b-4667-9a1a-070ae5dc91e0"
+        ],
+        "topIds": [
+          "d164669b-5e6b-4667-9a1a-070ae5dc91e0"
+        ],
+        "firstRank": 1,
+        "ms": 8.462099999999964
+      },
+      {
+        "id": "h02",
+        "query": "CLOOK 怎么算",
+        "expectedIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac"
+        ],
+        "topIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac",
+          "df52105a-affb-4aab-988b-5e2dcbb477e0"
+        ],
+        "firstRank": 1,
+        "ms": 8.317000000000007
+      },
+      {
+        "id": "h03",
+        "query": "烟花易冷 source 在哪个目录",
+        "expectedIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3"
+        ],
+        "topIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "285e3c28-ea62-487e-8db8-ed0f57b83eda",
+          "8bff1dbc-e6b4-4b56-a3cf-11172a52665d",
+          "ae38cf50-c423-4e2e-ac64-664723b73a0f",
+          "823b8758-11ca-42bb-ae89-17dc6df63e5f",
+          "e09c3208-1c6d-4ed7-80be-78698f5f6027",
+          "41a3e410-a802-41b9-adbb-fa61ce4e8e9f",
+          "24935cb1-f1d3-4fe9-9899-4441cf1efd0c",
+          "846457e6-7d28-40f9-adbf-0a53170463e0"
+        ],
+        "firstRank": 1,
+        "ms": 9.538499999999999
+      },
+      {
+        "id": "h04",
+        "query": "学习通 20 题",
+        "expectedIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c"
+        ],
+        "topIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c",
+          "78406426-ff54-4ea6-a961-534a2e710a26",
+          "1844974a-55a3-4403-a4d9-b33f7027cf9c",
+          "0523adeb-ca95-48bd-b997-36a3fda2eb0a",
+          "e465c59f-9060-466b-8d09-a02fd42356d9",
+          "96ebaf7b-74bc-44d4-a584-6785caf9ccd8"
+        ],
+        "firstRank": 1,
+        "ms": 8.210699999999974
+      },
+      {
+        "id": "h05",
+        "query": "烧肉饭",
+        "expectedIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6"
+        ],
+        "topIds": [
+          "e0cb22bc-317e-481e-9533-0c177341c06f",
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6",
+          "f48845a5-aeb9-4c97-a87b-1e453ba882dd"
+        ],
+        "firstRank": 2,
+        "ms": 7.644200000000069
+      },
+      {
+        "id": "h06",
+        "query": "小雪化了",
+        "expectedIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1"
+        ],
+        "topIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1",
+          "62d79e0b-4536-48e5-ac1d-03a87bcd6dc2",
+          "93194a6e-0ae8-40a7-bcbd-52e2629fe162",
+          "17798b4d-cb2e-476b-bca3-4032c981865b"
+        ],
+        "firstRank": 1,
+        "ms": 7.818300000000022
+      },
+      {
+        "id": "h07",
+        "query": "小鲸鱼围裙",
+        "expectedIds": [
+          "09a2f911-f2aa-4242-91c6-218be91f9a6c"
+        ],
+        "topIds": [
+          "09a2f911-f2aa-4242-91c6-218be91f9a6c",
+          "6e2689af-a5cc-4b03-97f7-80638f0f1963",
+          "9639efa4-5615-4881-adf3-f891e5640bae",
+          "05989bde-0fa1-47f9-ac36-f9393ec948fc",
+          "af624b8e-a3f5-4b1b-b94d-0252ecae9985",
+          "72a94e77-a11a-4c3b-85ef-6a9793a44cc7",
+          "2bc370fd-2e98-493e-8794-47fce50b13fe",
+          "51a83e12-fbe1-438c-85ba-20fa6ffa2ce3"
+        ],
+        "firstRank": 1,
+        "ms": 9.213200000000029
+      },
+      {
+        "id": "h08",
+        "query": "AI 创造公开赛",
+        "expectedIds": [
+          "bili:bv:BV1gYkpzME33",
+          "d1745f69-a49e-475c-83ff-9df6dfd8b48a",
+          "bili:bv:BV119yCzcEBd",
+          "7d6f19b4-c161-4c9c-997d-852cd1d0b440"
+        ],
+        "topIds": [
+          "bbf3136e-99af-4a07-ba29-4f004f170cec"
+        ],
+        "firstRank": null,
+        "ms": 8.394000000000005
+      },
+      {
+        "id": "h09",
+        "query": "语音包启动",
+        "expectedIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0"
+        ],
+        "topIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0",
+          "2799cd1a-18e3-4f3f-afe3-29777600c765",
+          "69792894-6ef9-49c3-92e9-5facc7a9c4d8",
+          "8a0f8c61-b032-4dab-87e3-6d9aff7bff84",
+          "d198fe23-aae1-4eec-ad1a-dad781e88c32",
+          "9610d752-04b4-45cc-9f10-8ef9d5f5ec33",
+          "b4860eb2-2f86-4a51-8922-fee9f4f114d5",
+          "8ef0fe69-99c8-412d-a932-75dc788c4769",
+          "0c0aab8b-a080-4473-8c14-7db09d777625",
+          "d8abe2cb-537f-4091-a88a-284fc3ac6797"
+        ],
+        "firstRank": 1,
+        "ms": 9.168099999999981
+      },
+      {
+        "id": "h10",
+        "query": "计组二十分钟复习",
+        "expectedIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "topIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c",
+          "6863a017-f05b-4ae5-850a-21468686a7cf",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "752b76d2-e392-4a92-b68c-3909f588d9f9",
+          "a3d4f443-8134-4e55-8684-36b643219f67",
+          "39e26fdf-c669-4fbe-9c29-26d744a972a0",
+          "bac1f12e-d077-459e-9a81-458f3298f24c",
+          "9216e1e9-b802-47ac-950c-cbe799e0c460"
+        ],
+        "firstRank": 1,
+        "ms": 9.18730000000005
+      },
+      {
+        "id": "t31",
+        "query": "葡萄怎么样",
+        "expectedIds": [
+          "5cb968f7-2cb8-4f5a-9300-601cb1f345c9"
+        ],
+        "topIds": [
+          "af8d92b0-3fb9-4390-9956-877b9cad8a61",
+          "5cb968f7-2cb8-4f5a-9300-601cb1f345c9",
+          "d038b9e0-9abf-4859-bd8c-56b68e354029",
+          "fd778890-7486-40a7-8776-bf56187720cd",
+          "1db06d38-12a4-4334-9190-7ace5d6c7208",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "65f721d3-0f67-45af-82fa-b409ea8d84d2",
+          "b4b64552-367a-4c12-8f5b-7665081392a9",
+          "96ebaf7b-74bc-44d4-a584-6785caf9ccd8",
+          "baa9739c-9f59-4397-ba99-cfc5e25d9f2a"
+        ],
+        "firstRank": 2,
+        "ms": 9.246099999999956
+      },
+      {
+        "id": "t32",
+        "query": "我充了一百块",
+        "expectedIds": [
+          "cbb06ea7-2437-4b56-afe8-ddd2d56e335d"
+        ],
+        "topIds": [
+          "6f3c60f4-e8d0-4d43-a217-5c4093911307",
+          "ac257783-ce90-492e-91a8-421db1b0eeec",
+          "a79b865c-03d3-49b4-ad84-e18415da8d8c",
+          "e7a313fd-8b10-489b-8bd4-130c2bac543d",
+          "2f8d10e2-9b90-4e0f-9e48-5f1ba35ed91d",
+          "0c2abe33-f650-4da7-860e-4ad829f5fb24",
+          "49e4f1dd-0e0a-430f-ba03-ba6c7e528d46",
+          "d5f2c44b-c2cb-42cc-8a70-1adebb906bee",
+          "db448bd5-8f05-49ce-91f4-c7becd19afae",
+          "0523adeb-ca95-48bd-b997-36a3fda2eb0a"
+        ],
+        "firstRank": null,
+        "ms": 9.360099999999989
+      },
+      {
+        "id": "t33",
+        "query": "五块钱能吃什么",
+        "expectedIds": [
+          "3e275ffc-dce5-47cf-ab85-3fc5af610d19"
+        ],
+        "topIds": [
+          "192079f4-e19a-467b-9114-754b1792157a",
+          "c3f5fa5b-51c8-400d-afcd-c8e17ef14acd",
+          "3e275ffc-dce5-47cf-ab85-3fc5af610d19",
+          "2bebe82b-8176-4d55-a32f-079c2358a758",
+          "34407f3a-13ea-429b-96df-769e8439ffa7",
+          "553e15d2-e588-412f-a777-6f3f056f3b05",
+          "639dc001-e44b-4b55-baa1-c7d4304159e9",
+          "548125a9-7f20-4d1f-bed7-79acc656c485",
+          "04dbb240-8ee5-436c-8713-e92fbed6bcf4",
+          "8a795b21-11a4-4abb-b97c-768276897f13"
+        ],
+        "firstRank": 3,
+        "ms": 9.188800000000015
+      }
+    ],
+    "vector": [
+      {
+        "id": "t01",
+        "query": "我周一那天考试科目是什么",
+        "expectedIds": [
+          "49fe4129-e913-4103-b505-6e4c735fd40c"
+        ],
+        "topIds": [
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "18c526ac-dbe2-4127-952b-9376aa2ec79e",
+          "e9e69d09-09a9-4a0d-9648-c9460c05eb4f",
+          "e39914b1-353f-461b-bf54-d8d30561e93b",
+          "9d6ac24c-5314-483b-a85f-640f50d4554e",
+          "f69ab549-9be2-48ca-a134-d2b37a156e1a",
+          "5ab63f63-e606-4306-9786-791bae1fe0f5",
+          "81034c15-9ee7-4a22-b02a-04a3f3b6772d",
+          "7ea83b79-ec1b-46fa-b1d0-7e7d07759130"
+        ],
+        "firstRank": null,
+        "ms": 69.53030000000001
+      },
+      {
+        "id": "t02",
+        "query": "11月30日几点考试",
+        "expectedIds": [
+          "4771c18f-c12f-4050-8b35-cf769f5b6295"
+        ],
+        "topIds": [
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "a486a958-89b3-4298-99ae-1154f58ad5d3",
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "9e2f96a5-9808-440a-aa7a-7973d5846f06",
+          "15139f31-273f-4d18-ae78-ced6b3964501",
+          "dcaa79f0-65f7-4e71-aac3-223301b6c10e",
+          "d1a2a8a5-16a6-4ad4-b0c5-d81ed86637ea",
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "3582beef-a0af-4166-bc99-69d4818b8aa0"
+        ],
+        "firstRank": 2,
+        "ms": 72.24530000000004
+      },
+      {
+        "id": "t03",
+        "query": "11月30日考得怎么样",
+        "expectedIds": [
+          "86ad3a10-dcbf-4108-9384-01453140a0a7"
+        ],
+        "topIds": [
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "15139f31-273f-4d18-ae78-ced6b3964501",
+          "dcaa79f0-65f7-4e71-aac3-223301b6c10e",
+          "a486a958-89b3-4298-99ae-1154f58ad5d3",
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "bedc7976-c6e5-433b-a69f-19afcf471530",
+          "5ab63f63-e606-4306-9786-791bae1fe0f5"
+        ],
+        "firstRank": null,
+        "ms": 55.513000000000034
+      },
+      {
+        "id": "t04",
+        "query": "12月4日还有什么考试",
+        "expectedIds": [
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265"
+        ],
+        "topIds": [
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265",
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "9e2f96a5-9808-440a-aa7a-7973d5846f06",
+          "bedc7976-c6e5-433b-a69f-19afcf471530",
+          "56f717d5-23ae-40e7-9a2c-750df7bc92c3",
+          "4c1313bf-3122-478e-9502-c223fc2745ab",
+          "f69ab549-9be2-48ca-a134-d2b37a156e1a",
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295"
+        ],
+        "firstRank": 1,
+        "ms": 55.87559999999996
+      },
+      {
+        "id": "t05",
+        "query": "明天考什么",
+        "expectedIds": [
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f"
+        ],
+        "topIds": [
+          "449930b0-38fd-4b96-a8f8-cb5f0488188f",
+          "18c526ac-dbe2-4127-952b-9376aa2ec79e",
+          "94850f97-2088-4c3c-a6bf-d2765d93434b",
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f",
+          "6a6456c4-06e8-4d8a-b852-591fcab19163",
+          "7ea83b79-ec1b-46fa-b1d0-7e7d07759130",
+          "9129de82-35e1-41bc-8b34-e77586d5b099",
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "4c1313bf-3122-478e-9502-c223fc2745ab"
+        ],
+        "firstRank": 4,
+        "ms": 44.33489999999995
+      },
+      {
+        "id": "t06",
+        "query": "计组怎么复习",
+        "expectedIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "topIds": [
+          "bac1f12e-d077-459e-9a81-458f3298f24c",
+          "9ccef22a-0ec5-49fb-b29b-d9059db21584",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "16221acd-8c3c-467c-9c0f-66ab4717b9a2",
+          "6b52b4b3-6ef9-4b62-80b4-01ba7d764afa",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "752b76d2-e392-4a92-b68c-3909f588d9f9",
+          "dffc5b4e-b016-4a4f-ba66-015acdec5331",
+          "50e11456-7bff-4853-8b8f-4bf802914b7e",
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "firstRank": 10,
+        "ms": 78.75929999999994
+      },
+      {
+        "id": "t07",
+        "query": "12月2日有考试吗",
+        "expectedIds": [
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0"
+        ],
+        "topIds": [
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "9e2f96a5-9808-440a-aa7a-7973d5846f06",
+          "56f717d5-23ae-40e7-9a2c-750df7bc92c3",
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265",
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "bedc7976-c6e5-433b-a69f-19afcf471530",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "dcaa79f0-65f7-4e71-aac3-223301b6c10e",
+          "4c1313bf-3122-478e-9502-c223fc2745ab"
+        ],
+        "firstRank": 1,
+        "ms": 56.8424
+      },
+      {
+        "id": "t08",
+        "query": "牛肉是谁",
+        "expectedIds": [
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "b1533ad8-5474-4968-afaf-825c1b986b92"
+        ],
+        "topIds": [
+          "e9fc948d-a192-4fb5-8d2a-0f59357d4ec7",
+          "639dc001-e44b-4b55-baa1-c7d4304159e9",
+          "3de064a2-1108-4cce-93fd-6e2e9fb8404e",
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "e2984071-69a3-48c6-a073-e5e380fda8f5",
+          "9643f365-b4c4-4aed-98c9-94d4c02d8a68",
+          "919b7799-2589-4a4e-90af-e6469aee7117",
+          "224cda51-fdb0-4767-a558-ec465fcb78b3",
+          "4174419d-f77b-4e75-95a9-6d0967debba1",
+          "80e2d22d-2695-4d29-9c82-9e8d9d757fce"
+        ],
+        "firstRank": 4,
+        "ms": 52.94690000000014
+      },
+      {
+        "id": "t09",
+        "query": "Neuro 是什么",
+        "expectedIds": [
+          "b1533ad8-5474-4968-afaf-825c1b986b92"
+        ],
+        "topIds": [
+          "9127aaa2-c068-4db4-bb5e-02033b77da14",
+          "6cedddee-bdd2-4e0a-aa58-c4c57d3c9626",
+          "d47bfb3d-5f5e-44fe-9f08-85ee0f38e7d3",
+          "e2c6ff64-07e2-4d20-86b9-037c160783f1",
+          "f6c70955-a660-449c-a05c-f9e4b009e83b",
+          "6d4988e5-6dd0-4ced-9106-f17e8369e5d4",
+          "3d2acaeb-fcb7-47c8-8318-5824fcc0fd09",
+          "675b40cc-2642-40e2-889c-8cbe76d1d33d",
+          "b8fd3d3e-1567-423a-80e6-8e24fb836200",
+          "4c809662-a9fd-4f5b-896c-c1047eaf7194"
+        ],
+        "firstRank": null,
+        "ms": 39.30619999999999
+      },
+      {
+        "id": "t10",
+        "query": "博客文章是谁写的",
+        "expectedIds": [
+          "d03bfb1b-725b-4d47-a357-283335df5a94"
+        ],
+        "topIds": [
+          "8957a2f0-1e82-41a1-8017-16edce4cf6ea",
+          "1daac5d0-ded0-4439-99da-f7394bf20edd",
+          "d03bfb1b-725b-4d47-a357-283335df5a94",
+          "4222e451-230c-4a1d-8f00-3ccd6939cf0b",
+          "80ea922b-1f1d-4ddc-a5d7-7a1ef3d90497",
+          "35520714-5c61-4d78-b5db-6f09f2945800",
+          "a401b786-18cd-43c5-a9c1-49aa350b1c80",
+          "9d6daa2b-a860-40dd-b70b-c7d5553f2bb4",
+          "b4a0f513-8666-45a0-b045-ea033f22b4cc",
+          "9127aaa2-c068-4db4-bb5e-02033b77da14"
+        ],
+        "firstRank": 3,
+        "ms": 54.3759
+      },
+      {
+        "id": "t11",
+        "query": "你读完我的博客有什么感想",
+        "expectedIds": [
+          "1daac5d0-ded0-4439-99da-f7394bf20edd"
+        ],
+        "topIds": [
+          "1daac5d0-ded0-4439-99da-f7394bf20edd",
+          "d03bfb1b-725b-4d47-a357-283335df5a94",
+          "35520714-5c61-4d78-b5db-6f09f2945800",
+          "55331710-10b2-4d8a-adf3-27bf8b395420",
+          "8957a2f0-1e82-41a1-8017-16edce4cf6ea",
+          "3392b8fc-fb0c-4337-9348-b93076d9ab6e",
+          "4222e451-230c-4a1d-8f00-3ccd6939cf0b",
+          "c5af58b2-036b-4772-a13a-3fe6b9da2ae4",
+          "c3b58bef-790c-43a3-afcb-6a30c9c96600",
+          "2152d3a4-3545-4a9b-b82c-6870760bc9e7"
+        ],
+        "firstRank": 1,
+        "ms": 52.11180000000013
+      },
+      {
+        "id": "t12",
+        "query": "你之前看我在玩什么游戏",
+        "expectedIds": [
+          "4772e196-9fce-4698-8bd3-3e814ed5eafb"
+        ],
+        "topIds": [
+          "d7c070d2-653d-48b7-a2b8-ad1e3018b695",
+          "759a386b-2230-4f17-ab78-4a9234880689",
+          "9a44a1d3-3773-4787-8830-48716694dc7e",
+          "b3dac284-25df-43ee-8fbd-fe9aac1c7dcb",
+          "1aac51a6-5875-47ce-be05-14cf35c2f4b4",
+          "629f3cba-00e1-481b-ad65-96e22b7b2028",
+          "6233d534-cbb1-442c-a9f0-408d810b2dae",
+          "013521ac-b75a-44f7-8b46-ab91b2bb45dc",
+          "da95a61b-46d0-48f8-a498-bacd91e05333",
+          "588a31fc-697d-49e8-b42d-f481bef7afd0"
+        ],
+        "firstRank": null,
+        "ms": 62.44400000000019
+      },
+      {
+        "id": "t13",
+        "query": "我玩过什么游戏",
+        "expectedIds": [
+          "4772e196-9fce-4698-8bd3-3e814ed5eafb"
+        ],
+        "topIds": [
+          "759a386b-2230-4f17-ab78-4a9234880689",
+          "ff164975-1dd2-4148-9a1e-7eb75ddc64fa",
+          "710b0aaa-d5b8-436c-a4b4-0f5ff433e798",
+          "d7c070d2-653d-48b7-a2b8-ad1e3018b695",
+          "897371c8-9835-4aad-b14c-fa14a9fdb00a",
+          "6233d534-cbb1-442c-a9f0-408d810b2dae",
+          "c4e8c43f-0281-4366-b288-5dc3d31196a4",
+          "bedbce46-2345-436d-9a2c-54c78ab1e476",
+          "cff6a637-b723-4e3d-a678-e0bfb35231ce",
+          "609da6ef-d71a-4ab2-8f44-f1958dd79362"
+        ],
+        "firstRank": null,
+        "ms": 64.21190000000001
+      },
+      {
+        "id": "t14",
+        "query": "年轮唱得怎么样",
+        "expectedIds": [
+          "96888414-a153-449a-8ecd-0054d3f6e38f"
+        ],
+        "topIds": [
+          "96888414-a153-449a-8ecd-0054d3f6e38f",
+          "d322ce91-9259-4214-af83-fd503176d000",
+          "bf4de7ae-ee94-41e5-a6ae-97b942e995ca",
+          "5681a4b9-6ba6-4297-ab4b-3cbfbf16ee61",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "83db46ab-1961-476d-8b1c-be2920dab356",
+          "fd778890-7486-40a7-8776-bf56187720cd",
+          "e1a102dd-436b-4653-9c4d-0d5c84aa235f",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "991c395d-4215-4198-8adf-f421b2dcb24e"
+        ],
+        "firstRank": 1,
+        "ms": 33.007499999999936
+      },
+      {
+        "id": "t15",
+        "query": "年轮和烟花易冷的 source 在哪",
+        "expectedIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3"
+        ],
+        "topIds": [
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "d322ce91-9259-4214-af83-fd503176d000",
+          "a0b08719-da42-4590-bef7-e4ac6232b7fc",
+          "81531e3d-1faf-4ba7-9a75-e3667a36d377",
+          "bf4de7ae-ee94-41e5-a6ae-97b942e995ca",
+          "6fffc282-ca02-469d-872a-bb9a9aa33092",
+          "ae38cf50-c423-4e2e-ac64-664723b73a0f",
+          "24357860-b202-4e1a-bc58-e48393a47ee3",
+          "c23c21d1-57d0-459a-8d6f-1facffc3817f"
+        ],
+        "firstRank": 2,
+        "ms": 80.16989999999987
+      },
+      {
+        "id": "t16",
+        "query": "你会唱歌吗",
+        "expectedIds": [
+          "e1a102dd-436b-4653-9c4d-0d5c84aa235f"
+        ],
+        "topIds": [
+          "b03a45e4-d873-4bb3-aacd-89bf7cea7caa",
+          "e1a102dd-436b-4653-9c4d-0d5c84aa235f",
+          "629f3cba-00e1-481b-ad65-96e22b7b2028",
+          "33b6ae4f-c86b-40a4-a9c4-4c24320166f5",
+          "e7a313fd-8b10-489b-8bd4-130c2bac543d",
+          "f0b8593b-7f94-48cb-b2ad-deff23bcfd29",
+          "32a40144-66c9-42bc-a820-5b619c31372f",
+          "96888414-a153-449a-8ecd-0054d3f6e38f",
+          "82f40fcc-2c8d-4507-8140-d347c5e69e56",
+          "7aedcf58-3a44-451b-8a1b-e6663908149d"
+        ],
+        "firstRank": 2,
+        "ms": 50.1094999999998
+      },
+      {
+        "id": "t17",
+        "query": "龙娘是谁",
+        "expectedIds": [
+          "50092023-4e5e-4444-8f70-8a1462388011"
+        ],
+        "topIds": [
+          "e5447dc4-ec1c-4d5f-a987-8db7dc480ea1",
+          "b51edf77-2652-4859-98e1-1920c4f34051",
+          "389fa27a-d3aa-4242-b328-e0b1198e1191",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "d48f1c59-9914-4e3f-abfc-4fa7f49d99f7",
+          "ce52f771-014e-4826-92fd-44cc6931782d",
+          "57edcd02-6f34-4404-bb77-4599f82f0f7b",
+          "b2da24ec-992a-4e08-b477-259f809e13c3",
+          "9a3a56d6-76dd-4139-aa42-b6e559b0ffec",
+          "eab4e355-2e0a-452e-9c3c-e8e7940333c0"
+        ],
+        "firstRank": null,
+        "ms": 55.29510000000005
+      },
+      {
+        "id": "t18",
+        "query": "小克是谁",
+        "expectedIds": [
+          "50092023-4e5e-4444-8f70-8a1462388011"
+        ],
+        "topIds": [
+          "fdd34e03-6cbf-4d80-89f3-5d0d092ef9bf",
+          "19c3183a-b655-48c7-a85b-30f1ef98749d",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "db731878-9df7-4c85-9bfd-1699cea8767f",
+          "50092023-4e5e-4444-8f70-8a1462388011",
+          "8d6293ad-7f9e-40c4-8971-1496ee726472",
+          "f17537ad-0d6f-44a4-896b-70a54c9b0cad",
+          "eab4e355-2e0a-452e-9c3c-e8e7940333c0",
+          "d9e58659-aa09-445c-8807-ff0d82014977",
+          "5674d21b-1e31-42b3-8433-e84cec672808"
+        ],
+        "firstRank": 5,
+        "ms": 52.50440000000003
+      },
+      {
+        "id": "t21",
+        "query": "学习通那个测验",
+        "expectedIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c"
+        ],
+        "topIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c",
+          "1844974a-55a3-4403-a4d9-b33f7027cf9c",
+          "78406426-ff54-4ea6-a961-534a2e710a26",
+          "c134399c-08d2-40e5-91c1-5e41b64b3d22",
+          "e7e5143c-ae22-4cd5-9cb3-b5b393b9df87",
+          "e39914b1-353f-461b-bf54-d8d30561e93b",
+          "47154da1-83a9-40bc-8c8f-430d71fbb603",
+          "07599b16-425f-4bb7-9052-fa78f98bcb09",
+          "b9cad423-764f-4db5-b044-3ca573add189",
+          "384c400e-e495-4cfd-9e92-d830e85cb825"
+        ],
+        "firstRank": 1,
+        "ms": 679.8218000000002
+      },
+      {
+        "id": "t22",
+        "query": "买了几盒方便面",
+        "expectedIds": [
+          "9dc4cfab-34e5-4b62-8304-f499569075f8"
+        ],
+        "topIds": [
+          "9dc4cfab-34e5-4b62-8304-f499569075f8",
+          "e129702d-45b3-4876-a93a-3ebb6b9b5636",
+          "b1bcf114-3ddd-4741-a653-3a0c686f34b7",
+          "259f5b05-fc83-44ce-86f0-ed99c091dc51",
+          "050ff175-6c4f-4f64-a8ab-9f378e89ca17",
+          "9ec21abe-2876-40c4-8ba3-38d4393741df",
+          "7355556b-dfe6-4a7a-ae47-82cba3a0cb35",
+          "b88fc866-a339-4054-b96f-a5bfe2a15e02",
+          "393edf22-b8f6-4109-a9a2-efa60c184c96",
+          "6f0ff986-0d64-4629-aac1-dd1dcb6e542c"
+        ],
+        "firstRank": 1,
+        "ms": 62.040500000000065
+      },
+      {
+        "id": "t23",
+        "query": "我在吃什么",
+        "expectedIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6"
+        ],
+        "topIds": [
+          "0e0d0a77-01f2-419b-806b-c00888a72abc",
+          "88bc7939-9542-47b8-86b7-5763785424ec",
+          "50e7b8d1-d4a7-4715-ba6e-42b97c343be8",
+          "cb414a60-c04a-4e7e-acce-78f1d5c53b5f",
+          "e3539eca-5337-4014-afc8-0e3f6aceadc1",
+          "b5ee61f4-d509-488f-b800-5e6bf8d3f449",
+          "1a8a9b2d-d751-4837-a42e-e1883c5155fd",
+          "c9b643dd-c1b0-4f46-9f53-3c2c14666b17",
+          "4045e4a6-ca69-41c7-843f-6f00f98894eb",
+          "84477a29-8ba1-45cd-a31d-329cb2319452"
+        ],
+        "firstRank": null,
+        "ms": 41.8462999999997
+      },
+      {
+        "id": "t24",
+        "query": "下雪了吗",
+        "expectedIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1"
+        ],
+        "topIds": [
+          "c8bfbaa8-b6ee-4b98-a34d-35fbd1e73863",
+          "93194a6e-0ae8-40a7-bcbd-52e2629fe162",
+          "4482ed76-8f46-4e6b-927f-57fc77448d59",
+          "b809f218-6e8a-41f8-975e-56e7a8f53615",
+          "49aa35ef-7826-4050-861c-6300bd9b800e",
+          "c7b45c49-f828-47e2-a03b-1bd12c29f68b",
+          "583135e9-1de4-4c44-8248-2ab138a77ecf",
+          "63b47c69-6d3d-4913-aa4a-616d4b1e1bb8",
+          "99ae44a5-4fe2-4a3b-a14b-22a0470c896c",
+          "d6d73aa3-01ea-4609-88f2-8fa16cc9d115"
+        ],
+        "firstRank": null,
+        "ms": 37.752100000000155
+      },
+      {
+        "id": "t25",
+        "query": "语音服务没起来怎么办",
+        "expectedIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0"
+        ],
+        "topIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0",
+          "8a0f8c61-b032-4dab-87e3-6d9aff7bff84",
+          "d29d6199-63dd-49e2-9ac0-452e15c473e3",
+          "17e0b482-7a4b-4eac-b18d-ec583e462b9a",
+          "40a68b01-d590-4108-908b-59a7f9cf1874",
+          "b21ce1c1-89ae-4f29-83ee-6bc9324b652c",
+          "249c6059-3304-4c2a-afb0-3f148a7ba280",
+          "4aa77bd4-57cd-475a-adde-d9564d8c9340",
+          "743db916-715e-4aec-bd36-e03c21848884",
+          "6fbe5479-1d43-4d30-af9a-e3f0cd08459d"
+        ],
+        "firstRank": 1,
+        "ms": 64.33380000000034
+      },
+      {
+        "id": "t26",
+        "query": "表情包为什么这么大",
+        "expectedIds": [
+          "3abf400a-6eb0-4cef-add2-06d02f72c94f"
+        ],
+        "topIds": [
+          "3abf400a-6eb0-4cef-add2-06d02f72c94f",
+          "aeec3d7c-4dc6-4da6-8fb4-90b52edbea58",
+          "0ee0bce2-0650-49da-8810-83cb86546fcc",
+          "a08e298c-49a6-4ec2-9f59-2e8f296a5222",
+          "4fda21e3-467c-4c87-888c-47e2679565cc",
+          "38ad74be-26f6-4681-9c7d-4c0a99e647d9",
+          "a3f01859-3393-4e9b-97fe-645e394423da",
+          "25f16740-f47e-4772-8934-be6c4ae2326d",
+          "771ee238-4bff-4521-b542-7540b9e767a1",
+          "922523a2-0997-4290-9ade-670566817805"
+        ],
+        "firstRank": 1,
+        "ms": 42.4054000000001
+      },
+      {
+        "id": "t27",
+        "query": "B站正式会员",
+        "expectedIds": [
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff"
+        ],
+        "topIds": [
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff",
+          "cf8ee144-a62f-4d0f-9a47-658d0c0bbe88",
+          "61f737a2-74ce-427c-9d30-594a02535be8",
+          "bili:dynamic:1275580535072096289",
+          "c3cb97a5-51fb-4d34-9a23-d6aa88983a6b",
+          "325d5c53-2860-455b-94f0-bc600b4d6986",
+          "bili:bv:BV1aQU7z3EPs",
+          "e024542d-1a92-4df1-b7fa-28a1915f7e15",
+          "bili:bv:BV11RSMz3Eno",
+          "8b143303-41f6-4223-aaa9-c633b021b255"
+        ],
+        "firstRank": 1,
+        "ms": 43.416999999999916
+      },
+      {
+        "id": "t28",
+        "query": "磁盘调度 LOOK 和 CLOOK",
+        "expectedIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac"
+        ],
+        "topIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac",
+          "d75d1be0-3b03-4a48-b30f-e4fe9eabbf42",
+          "7c4e0878-dad9-46f4-ae84-95e26886e0d7",
+          "823b8758-11ca-42bb-ae89-17dc6df63e5f",
+          "8dd2d507-cc3c-485d-8b39-50f75ab7a19a",
+          "bili:bv:BV11qJ96LELG",
+          "a629b970-1d04-42c9-8bd9-9d865e6ee2e8",
+          "884c167a-d382-43f4-9b52-3e515202b221",
+          "9127aaa2-c068-4db4-bb5e-02033b77da14",
+          "bili:bv:BV1trnR6xEea"
+        ],
+        "firstRank": 1,
+        "ms": 60.427599999999984
+      },
+      {
+        "id": "t29",
+        "query": "人类数学界前景",
+        "expectedIds": [
+          "4d502172-3b3d-4e03-b0a2-996e59cebdd9"
+        ],
+        "topIds": [
+          "24935cb1-f1d3-4fe9-9899-4441cf1efd0c",
+          "0c2abe33-f650-4da7-860e-4ad829f5fb24",
+          "81034c15-9ee7-4a22-b02a-04a3f3b6772d",
+          "c586c3ff-1f07-48f6-b996-8d141cec3240",
+          "5edcda87-156e-4a19-b2d1-9a2ab7b925fb",
+          "9d93aff1-33e8-43fa-a22d-d3cac7116192",
+          "4f7ab3ba-303f-40ff-acbc-022dfe78bed3",
+          "6f2eef8b-5910-4768-8918-20ffa7615c55",
+          "a12b5d1a-cf81-49fb-8698-13c9371b1a29",
+          "a7995649-4bd4-40cd-85ab-8591bd40f97d"
+        ],
+        "firstRank": null,
+        "ms": 51.66170000000011
+      },
+      {
+        "id": "t30",
+        "query": "入党会议",
+        "expectedIds": [
+          "d164669b-5e6b-4667-9a1a-070ae5dc91e0"
+        ],
+        "topIds": [
+          "d164669b-5e6b-4667-9a1a-070ae5dc91e0",
+          "21243e0e-4ef8-404b-8175-5c8bc5632b6b",
+          "7aedcf58-3a44-451b-8a1b-e6663908149d",
+          "a63e1d25-b136-40d1-b6ce-29d0f2b72704",
+          "8557a6dd-d662-4c34-b6d4-2719d1f6e61e",
+          "12c24161-ed59-4d59-90ed-402b20132491",
+          "d6d73aa3-01ea-4609-88f2-8fa16cc9d115",
+          "876a8c59-256c-4154-b5aa-d800ca7f4c68",
+          "02739367-ffaf-40b8-8f26-644785f60124",
+          "bd2a9c38-4a3b-48cc-b8b8-60d01c5d87fc"
+        ],
+        "firstRank": 1,
+        "ms": 66.3143
+      },
+      {
+        "id": "h02",
+        "query": "CLOOK 怎么算",
+        "expectedIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac"
+        ],
+        "topIds": [
+          "6cedddee-bdd2-4e0a-aa58-c4c57d3c9626",
+          "8e136179-c906-464c-ad56-8e53ecc161fc",
+          "9127aaa2-c068-4db4-bb5e-02033b77da14",
+          "6cc90ce1-6c58-4bd8-881e-c37e3ecebe50",
+          "cf5d6785-83f6-4910-8b95-faa6ecc36c9c",
+          "df52105a-affb-4aab-988b-5e2dcbb477e0",
+          "81034c15-9ee7-4a22-b02a-04a3f3b6772d",
+          "2b6a1348-8c8e-4c2d-ab41-fae9d5b67f7c",
+          "de78686b-d418-438c-b09b-38d96cce1778",
+          "8527258b-9d81-4ce7-8457-e1e5eeb97ddd"
+        ],
+        "firstRank": null,
+        "ms": 47.9375
+      },
+      {
+        "id": "h03",
+        "query": "烟花易冷 source 在哪个目录",
+        "expectedIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3"
+        ],
+        "topIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "ae38cf50-c423-4e2e-ac64-664723b73a0f",
+          "22d7abfe-8c84-4573-810f-d91d7b4bf4be",
+          "1909a7d3-ae1e-4b9c-bdc7-2bd4f2b85db9",
+          "7beef0e9-8eec-4c24-a4c6-67e3058ce8b3",
+          "bili:bv:BV1trnR6xEea",
+          "bili:bv:BV1fnx962EJf",
+          "466f82d8-29d7-40aa-adca-a521eb75f414",
+          "8bff1dbc-e6b4-4b56-a3cf-11172a52665d"
+        ],
+        "firstRank": 1,
+        "ms": 77.47330000000011
+      },
+      {
+        "id": "h04",
+        "query": "学习通 20 题",
+        "expectedIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c"
+        ],
+        "topIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c",
+          "a22ca3c3-3a03-4470-876e-8e398b5d369d",
+          "9ccef22a-0ec5-49fb-b29b-d9059db21584",
+          "11dd9e67-4c95-437f-8fc7-c0bd97f406a0",
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff",
+          "c977f752-9000-495e-a2bb-6019d9870056",
+          "4f0e9ac6-6c8e-4084-9989-c0e2bd2b7ba5",
+          "22911273-9743-4eea-897f-f7d2c867e17b",
+          "8c4c9e81-3c8d-4dd8-b16e-72f3dedc4ea8",
+          "9216e1e9-b802-47ac-950c-cbe799e0c460"
+        ],
+        "firstRank": 1,
+        "ms": 56.59750000000031
+      },
+      {
+        "id": "h05",
+        "query": "烧肉饭",
+        "expectedIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6"
+        ],
+        "topIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6",
+          "e0cb22bc-317e-481e-9533-0c177341c06f",
+          "919b7799-2589-4a4e-90af-e6469aee7117",
+          "f2b85959-c677-4953-921b-bc6ea21f7fdb",
+          "224cda51-fdb0-4767-a558-ec465fcb78b3",
+          "f48845a5-aeb9-4c97-a87b-1e453ba882dd",
+          "9a5ffb5d-47bb-402d-8dd9-dd60573257fc",
+          "3fb506ca-ce98-41a5-8afa-1df85dc02d9d",
+          "c35e5b96-4b6f-42c9-bb3a-a1acbc486f61",
+          "fc6c5bba-2a58-4a62-a195-56bd67b05a27"
+        ],
+        "firstRank": 1,
+        "ms": 56.7485999999999
+      },
+      {
+        "id": "h06",
+        "query": "小雪化了",
+        "expectedIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1"
+        ],
+        "topIds": [
+          "62d79e0b-4536-48e5-ac1d-03a87bcd6dc2",
+          "93194a6e-0ae8-40a7-bcbd-52e2629fe162",
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1",
+          "c8bfbaa8-b6ee-4b98-a34d-35fbd1e73863",
+          "5674d21b-1e31-42b3-8433-e84cec672808",
+          "bf8793be-0c54-46e7-a048-6703717662c8",
+          "a7114bf7-dd9e-4f35-9965-296c6f3bdcd9",
+          "785b87bb-136a-4e51-9bdf-e528a9a4f666",
+          "99eddbae-fd15-4ce3-81ac-c6aeb2ee087b",
+          "9a14cb67-9e39-4276-a25b-41e59cb5a1e8"
+        ],
+        "firstRank": 3,
+        "ms": 56.632500000000164
+      },
+      {
+        "id": "h07",
+        "query": "小鲸鱼围裙",
+        "expectedIds": [
+          "09a2f911-f2aa-4242-91c6-218be91f9a6c"
+        ],
+        "topIds": [
+          "6e2689af-a5cc-4b03-97f7-80638f0f1963",
+          "09a2f911-f2aa-4242-91c6-218be91f9a6c",
+          "51a83e12-fbe1-438c-85ba-20fa6ffa2ce3",
+          "af624b8e-a3f5-4b1b-b94d-0252ecae9985",
+          "9639efa4-5615-4881-adf3-f891e5640bae",
+          "72a94e77-a11a-4c3b-85ef-6a9793a44cc7",
+          "a675ae94-554a-44f2-b77c-3f3173de0c04",
+          "ff717fea-0729-485e-b9f8-f2354096e78f",
+          "76104a21-f1c3-47fe-bf1a-959395d17dc6",
+          "49dc8e89-7c43-4d13-923a-12434bbb3b64"
+        ],
+        "firstRank": 2,
+        "ms": 64.18859999999995
+      },
+      {
+        "id": "h08",
+        "query": "AI 创造公开赛",
+        "expectedIds": [
+          "bili:bv:BV1gYkpzME33",
+          "d1745f69-a49e-475c-83ff-9df6dfd8b48a",
+          "bili:bv:BV119yCzcEBd",
+          "7d6f19b4-c161-4c9c-997d-852cd1d0b440"
+        ],
+        "topIds": [
+          "bili:bv:BV119yCzcEBd",
+          "bili:bv:BV1gYkpzME33",
+          "d1745f69-a49e-475c-83ff-9df6dfd8b48a",
+          "6cedddee-bdd2-4e0a-aa58-c4c57d3c9626",
+          "6cc90ce1-6c58-4bd8-881e-c37e3ecebe50",
+          "d1b21d3a-cdf4-44be-988b-61f0704a1f8a",
+          "d92a94ea-3c20-4ecc-b539-d339cac3e9f8",
+          "46ec7d7e-c4d2-4a49-8e3e-077fb0526087",
+          "e2c6ff64-07e2-4d20-86b9-037c160783f1"
+        ],
+        "firstRank": 1,
+        "ms": 62.71209999999974
+      },
+      {
+        "id": "h09",
+        "query": "语音包启动",
+        "expectedIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0"
+        ],
+        "topIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0",
+          "8a0f8c61-b032-4dab-87e3-6d9aff7bff84",
+          "17e0b482-7a4b-4eac-b18d-ec583e462b9a",
+          "0c0aab8b-a080-4473-8c14-7db09d777625",
+          "d8abe2cb-537f-4091-a88a-284fc3ac6797",
+          "d1e806d1-0b31-4681-b965-6cb03c41c573",
+          "ce8c5b05-e91c-4087-b538-3595c4f307e1",
+          "249c6059-3304-4c2a-afb0-3f148a7ba280",
+          "69792894-6ef9-49c3-92e9-5facc7a9c4d8",
+          "2dc3ab5b-b366-41b2-a179-13a6b1f0de04"
+        ],
+        "firstRank": 1,
+        "ms": 49.91519999999991
+      },
+      {
+        "id": "h10",
+        "query": "计组二十分钟复习",
+        "expectedIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "topIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c",
+          "bac1f12e-d077-459e-9a81-458f3298f24c",
+          "9ccef22a-0ec5-49fb-b29b-d9059db21584",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "6b52b4b3-6ef9-4b62-80b4-01ba7d764afa",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265",
+          "752b76d2-e392-4a92-b68c-3909f588d9f9"
+        ],
+        "firstRank": 1,
+        "ms": 34.39780000000019
+      },
+      {
+        "id": "t31",
+        "query": "葡萄怎么样",
+        "expectedIds": [
+          "5cb968f7-2cb8-4f5a-9300-601cb1f345c9"
+        ],
+        "topIds": [
+          "5cb968f7-2cb8-4f5a-9300-601cb1f345c9",
+          "af8d92b0-3fb9-4390-9956-877b9cad8a61",
+          "570114f1-12b1-4ebf-bca8-651304a3cde9",
+          "d47bfb3d-5f5e-44fe-9f08-85ee0f38e7d3",
+          "2efc3d2e-2c99-49ac-b7b2-c4e1c9642986",
+          "fda63fce-0aea-4b6a-956b-ff007a00218a",
+          "baa9394f-8a50-4ac7-930c-35154630641b",
+          "079abbaf-1e53-48fc-b3a6-bbf0baf5eaa0",
+          "0214ac9f-5f28-47fd-bd59-48cc1db2eae2",
+          "c93c2ce6-21a4-40be-b77e-335842cb9b57"
+        ],
+        "firstRank": 1,
+        "ms": 66.8397
+      },
+      {
+        "id": "t32",
+        "query": "我充了一百块",
+        "expectedIds": [
+          "cbb06ea7-2437-4b56-afe8-ddd2d56e335d"
+        ],
+        "topIds": [
+          "6f3c60f4-e8d0-4d43-a217-5c4093911307",
+          "cbb06ea7-2437-4b56-afe8-ddd2d56e335d",
+          "41929c0f-55a1-46ba-aba5-e4a9ab294a50",
+          "8c4e2452-e60b-4cae-8aaf-7f152d610db4",
+          "e1e141fa-c427-4b58-a693-bcbdf6477d60",
+          "04dbb240-8ee5-436c-8713-e92fbed6bcf4",
+          "8460618f-a87b-451b-92dd-f4b58d0caa4f",
+          "7a975656-9df2-49de-8222-c86c4cb426b8",
+          "c8f69279-d7ed-46c6-bbc4-50119df3cf3a",
+          "e837ec96-f046-47f4-8bfb-fccd7c399a54"
+        ],
+        "firstRank": 2,
+        "ms": 63.16450000000032
+      },
+      {
+        "id": "t33",
+        "query": "五块钱能吃什么",
+        "expectedIds": [
+          "3e275ffc-dce5-47cf-ab85-3fc5af610d19"
+        ],
+        "topIds": [
+          "3e275ffc-dce5-47cf-ab85-3fc5af610d19",
+          "192079f4-e19a-467b-9114-754b1792157a",
+          "c3f5fa5b-51c8-400d-afcd-c8e17ef14acd",
+          "de96c0bb-c636-4521-8f3a-cb65aeda51ae",
+          "0e0d0a77-01f2-419b-806b-c00888a72abc",
+          "88bc7939-9542-47b8-86b7-5763785424ec",
+          "04dbb240-8ee5-436c-8713-e92fbed6bcf4",
+          "5c5f1285-f9a5-4516-b9fd-037c7c1aa4bf",
+          "1c8dbd56-d81a-4a15-8718-ca151c854fbf",
+          "f48845a5-aeb9-4c97-a87b-1e453ba882dd"
+        ],
+        "firstRank": 1,
+        "ms": 55.41310000000021
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "t01",
+        "query": "我周一那天考试科目是什么",
+        "expectedIds": [
+          "49fe4129-e913-4103-b505-6e4c735fd40c"
+        ],
+        "topIds": [
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "18c526ac-dbe2-4127-952b-9376aa2ec79e",
+          "e9e69d09-09a9-4a0d-9648-c9460c05eb4f",
+          "f69ab549-9be2-48ca-a134-d2b37a156e1a",
+          "5ab63f63-e606-4306-9786-791bae1fe0f5",
+          "449930b0-38fd-4b96-a8f8-cb5f0488188f",
+          "e39914b1-353f-461b-bf54-d8d30561e93b",
+          "9d6ac24c-5314-483b-a85f-640f50d4554e",
+          "81034c15-9ee7-4a22-b02a-04a3f3b6772d",
+          "3582beef-a0af-4166-bc99-69d4818b8aa0"
+        ],
+        "firstRank": null,
+        "ms": 59.5338999999999
+      },
+      {
+        "id": "t02",
+        "query": "11月30日几点考试",
+        "expectedIds": [
+          "4771c18f-c12f-4050-8b35-cf769f5b6295"
+        ],
+        "topIds": [
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "a486a958-89b3-4298-99ae-1154f58ad5d3",
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "9e2f96a5-9808-440a-aa7a-7973d5846f06",
+          "15139f31-273f-4d18-ae78-ced6b3964501",
+          "dcaa79f0-65f7-4e71-aac3-223301b6c10e",
+          "d1a2a8a5-16a6-4ad4-b0c5-d81ed86637ea",
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "3582beef-a0af-4166-bc99-69d4818b8aa0"
+        ],
+        "firstRank": 2,
+        "ms": 69.1826000000001
+      },
+      {
+        "id": "t03",
+        "query": "11月30日考得怎么样",
+        "expectedIds": [
+          "86ad3a10-dcbf-4108-9384-01453140a0a7"
+        ],
+        "topIds": [
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "15139f31-273f-4d18-ae78-ced6b3964501",
+          "dcaa79f0-65f7-4e71-aac3-223301b6c10e",
+          "a486a958-89b3-4298-99ae-1154f58ad5d3",
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "bedc7976-c6e5-433b-a69f-19afcf471530",
+          "5ab63f63-e606-4306-9786-791bae1fe0f5"
+        ],
+        "firstRank": null,
+        "ms": 55.82789999999977
+      },
+      {
+        "id": "t04",
+        "query": "12月4日还有什么考试",
+        "expectedIds": [
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265"
+        ],
+        "topIds": [
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265",
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "9e2f96a5-9808-440a-aa7a-7973d5846f06",
+          "bedc7976-c6e5-433b-a69f-19afcf471530",
+          "56f717d5-23ae-40e7-9a2c-750df7bc92c3",
+          "4c1313bf-3122-478e-9502-c223fc2745ab",
+          "f69ab549-9be2-48ca-a134-d2b37a156e1a",
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295"
+        ],
+        "firstRank": 1,
+        "ms": 64.43669999999975
+      },
+      {
+        "id": "t05",
+        "query": "明天考什么",
+        "expectedIds": [
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f"
+        ],
+        "topIds": [
+          "449930b0-38fd-4b96-a8f8-cb5f0488188f",
+          "18c526ac-dbe2-4127-952b-9376aa2ec79e",
+          "338e1c19-58d6-4efd-b3bb-c227ca554b4b",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "94850f97-2088-4c3c-a6bf-d2765d93434b",
+          "00a3cee3-1a20-44d6-a476-2edb23d1954f",
+          "6a6456c4-06e8-4d8a-b852-591fcab19163",
+          "7ea83b79-ec1b-46fa-b1d0-7e7d07759130",
+          "9129de82-35e1-41bc-8b34-e77586d5b099"
+        ],
+        "firstRank": 6,
+        "ms": 68.3433
+      },
+      {
+        "id": "t06",
+        "query": "计组怎么复习",
+        "expectedIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "topIds": [
+          "16221acd-8c3c-467c-9c0f-66ab4717b9a2",
+          "bac1f12e-d077-459e-9a81-458f3298f24c",
+          "738236aa-b39e-4dd6-b888-8cbbcd819de8",
+          "9ccef22a-0ec5-49fb-b29b-d9059db21584",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "6b52b4b3-6ef9-4b62-80b4-01ba7d764afa",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "752b76d2-e392-4a92-b68c-3909f588d9f9",
+          "dffc5b4e-b016-4a4f-ba66-015acdec5331",
+          "50e11456-7bff-4853-8b8f-4bf802914b7e"
+        ],
+        "firstRank": null,
+        "ms": 65.42880000000014
+      },
+      {
+        "id": "t07",
+        "query": "12月2日有考试吗",
+        "expectedIds": [
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0"
+        ],
+        "topIds": [
+          "40f023d4-b22c-4c01-821b-a4ba44c38ec0",
+          "9e2f96a5-9808-440a-aa7a-7973d5846f06",
+          "56f717d5-23ae-40e7-9a2c-750df7bc92c3",
+          "d5e060de-f44b-4ca4-a1f8-574e7b67a265",
+          "49fe4129-e913-4103-b505-6e4c735fd40c",
+          "bedc7976-c6e5-433b-a69f-19afcf471530",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "36c215db-d9e5-4b94-b3fa-36375dcca416",
+          "dcaa79f0-65f7-4e71-aac3-223301b6c10e",
+          "4c1313bf-3122-478e-9502-c223fc2745ab"
+        ],
+        "firstRank": 1,
+        "ms": 66.99179999999978
+      },
+      {
+        "id": "t08",
+        "query": "牛肉是谁",
+        "expectedIds": [
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "b1533ad8-5474-4968-afaf-825c1b986b92"
+        ],
+        "topIds": [
+          "e9fc948d-a192-4fb5-8d2a-0f59357d4ec7",
+          "639dc001-e44b-4b55-baa1-c7d4304159e9",
+          "f417d1b5-d3d2-48fe-82f9-d7ee76be3605",
+          "3de064a2-1108-4cce-93fd-6e2e9fb8404e",
+          "9643f365-b4c4-4aed-98c9-94d4c02d8a68",
+          "80e2d22d-2695-4d29-9c82-9e8d9d757fce",
+          "4ac9cd15-a1fb-4a05-881e-713ea841dad3",
+          "e2984071-69a3-48c6-a073-e5e380fda8f5",
+          "919b7799-2589-4a4e-90af-e6469aee7117",
+          "224cda51-fdb0-4767-a558-ec465fcb78b3"
+        ],
+        "firstRank": 3,
+        "ms": 56.42709999999988
+      },
+      {
+        "id": "t09",
+        "query": "Neuro 是什么",
+        "expectedIds": [
+          "b1533ad8-5474-4968-afaf-825c1b986b92"
+        ],
+        "topIds": [
+          "d47bfb3d-5f5e-44fe-9f08-85ee0f38e7d3",
+          "9368d18c-7d88-4cd2-a89b-073348aa97b0",
+          "baa9394f-8a50-4ac7-930c-35154630641b",
+          "9127aaa2-c068-4db4-bb5e-02033b77da14",
+          "6cedddee-bdd2-4e0a-aa58-c4c57d3c9626",
+          "e2c6ff64-07e2-4d20-86b9-037c160783f1",
+          "f6c70955-a660-449c-a05c-f9e4b009e83b",
+          "6d4988e5-6dd0-4ced-9106-f17e8369e5d4",
+          "3d2acaeb-fcb7-47c8-8318-5824fcc0fd09",
+          "675b40cc-2642-40e2-889c-8cbe76d1d33d"
+        ],
+        "firstRank": null,
+        "ms": 62.15679999999975
+      },
+      {
+        "id": "t10",
+        "query": "博客文章是谁写的",
+        "expectedIds": [
+          "d03bfb1b-725b-4d47-a357-283335df5a94"
+        ],
+        "topIds": [
+          "8957a2f0-1e82-41a1-8017-16edce4cf6ea",
+          "d03bfb1b-725b-4d47-a357-283335df5a94",
+          "1daac5d0-ded0-4439-99da-f7394bf20edd",
+          "35520714-5c61-4d78-b5db-6f09f2945800",
+          "a401b786-18cd-43c5-a9c1-49aa350b1c80",
+          "7beef0e9-8eec-4c24-a4c6-67e3058ce8b3",
+          "08f8f516-9e33-48c5-918f-72470d7a0695",
+          "4222e451-230c-4a1d-8f00-3ccd6939cf0b",
+          "80ea922b-1f1d-4ddc-a5d7-7a1ef3d90497",
+          "9d6daa2b-a860-40dd-b70b-c7d5553f2bb4"
+        ],
+        "firstRank": 2,
+        "ms": 55.907899999999245
+      },
+      {
+        "id": "t11",
+        "query": "你读完我的博客有什么感想",
+        "expectedIds": [
+          "1daac5d0-ded0-4439-99da-f7394bf20edd"
+        ],
+        "topIds": [
+          "1daac5d0-ded0-4439-99da-f7394bf20edd",
+          "35520714-5c61-4d78-b5db-6f09f2945800",
+          "55331710-10b2-4d8a-adf3-27bf8b395420",
+          "d03bfb1b-725b-4d47-a357-283335df5a94",
+          "8957a2f0-1e82-41a1-8017-16edce4cf6ea",
+          "3392b8fc-fb0c-4337-9348-b93076d9ab6e",
+          "55001dca-8c7b-4a83-82ed-be8f9e6311c0",
+          "4222e451-230c-4a1d-8f00-3ccd6939cf0b",
+          "c5af58b2-036b-4772-a13a-3fe6b9da2ae4",
+          "c3b58bef-790c-43a3-afcb-6a30c9c96600"
+        ],
+        "firstRank": 1,
+        "ms": 60.81949999999961
+      },
+      {
+        "id": "t12",
+        "query": "你之前看我在玩什么游戏",
+        "expectedIds": [
+          "4772e196-9fce-4698-8bd3-3e814ed5eafb"
+        ],
+        "topIds": [
+          "d7c070d2-653d-48b7-a2b8-ad1e3018b695",
+          "759a386b-2230-4f17-ab78-4a9234880689",
+          "9a44a1d3-3773-4787-8830-48716694dc7e",
+          "b3dac284-25df-43ee-8fbd-fe9aac1c7dcb",
+          "629f3cba-00e1-481b-ad65-96e22b7b2028",
+          "31b2ad48-3222-4d4a-9b2d-be0abaecd791",
+          "1aac51a6-5875-47ce-be05-14cf35c2f4b4",
+          "a54d1a01-24fb-411d-95c2-dfa7b87d29a0",
+          "6233d534-cbb1-442c-a9f0-408d810b2dae",
+          "06b5728c-0b52-492e-8610-aff5b4153361"
+        ],
+        "firstRank": null,
+        "ms": 77.46180000000004
+      },
+      {
+        "id": "t13",
+        "query": "我玩过什么游戏",
+        "expectedIds": [
+          "4772e196-9fce-4698-8bd3-3e814ed5eafb"
+        ],
+        "topIds": [
+          "759a386b-2230-4f17-ab78-4a9234880689",
+          "710b0aaa-d5b8-436c-a4b4-0f5ff433e798",
+          "d7c070d2-653d-48b7-a2b8-ad1e3018b695",
+          "ff164975-1dd2-4148-9a1e-7eb75ddc64fa",
+          "6233d534-cbb1-442c-a9f0-408d810b2dae",
+          "c4e8c43f-0281-4366-b288-5dc3d31196a4",
+          "cff6a637-b723-4e3d-a678-e0bfb35231ce",
+          "104b3cda-67d1-49fa-9ce9-5015c1eda5fb",
+          "a81f93ca-0dd6-499c-9844-4db240dce085",
+          "897371c8-9835-4aad-b14c-fa14a9fdb00a"
+        ],
+        "firstRank": null,
+        "ms": 58.70430000000033
+      },
+      {
+        "id": "t14",
+        "query": "年轮唱得怎么样",
+        "expectedIds": [
+          "96888414-a153-449a-8ecd-0054d3f6e38f"
+        ],
+        "topIds": [
+          "96888414-a153-449a-8ecd-0054d3f6e38f",
+          "fd778890-7486-40a7-8776-bf56187720cd",
+          "d322ce91-9259-4214-af83-fd503176d000",
+          "bf4de7ae-ee94-41e5-a6ae-97b942e995ca",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "1db06d38-12a4-4334-9190-7ace5d6c7208",
+          "5681a4b9-6ba6-4297-ab4b-3cbfbf16ee61",
+          "83db46ab-1961-476d-8b1c-be2920dab356"
+        ],
+        "firstRank": 1,
+        "ms": 70.75250000000051
+      },
+      {
+        "id": "t15",
+        "query": "年轮和烟花易冷的 source 在哪",
+        "expectedIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3"
+        ],
+        "topIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "d322ce91-9259-4214-af83-fd503176d000",
+          "bf4de7ae-ee94-41e5-a6ae-97b942e995ca",
+          "ae38cf50-c423-4e2e-ac64-664723b73a0f",
+          "96888414-a153-449a-8ecd-0054d3f6e38f",
+          "a0b08719-da42-4590-bef7-e4ac6232b7fc",
+          "81531e3d-1faf-4ba7-9a75-e3667a36d377",
+          "6fffc282-ca02-469d-872a-bb9a9aa33092",
+          "24357860-b202-4e1a-bc58-e48393a47ee3"
+        ],
+        "firstRank": 1,
+        "ms": 71.18199999999979
+      },
+      {
+        "id": "t16",
+        "query": "你会唱歌吗",
+        "expectedIds": [
+          "e1a102dd-436b-4653-9c4d-0d5c84aa235f"
+        ],
+        "topIds": [
+          "b03a45e4-d873-4bb3-aacd-89bf7cea7caa",
+          "e1a102dd-436b-4653-9c4d-0d5c84aa235f",
+          "25f16740-f47e-4772-8934-be6c4ae2326d",
+          "629f3cba-00e1-481b-ad65-96e22b7b2028",
+          "33b6ae4f-c86b-40a4-a9c4-4c24320166f5",
+          "e7a313fd-8b10-489b-8bd4-130c2bac543d",
+          "38ad74be-26f6-4681-9c7d-4c0a99e647d9",
+          "1941f615-7dd7-4967-9d3f-c964f9ad0dbb",
+          "f0b8593b-7f94-48cb-b2ad-deff23bcfd29",
+          "32a40144-66c9-42bc-a820-5b619c31372f"
+        ],
+        "firstRank": 2,
+        "ms": 51.17769999999928
+      },
+      {
+        "id": "t17",
+        "query": "龙娘是谁",
+        "expectedIds": [
+          "50092023-4e5e-4444-8f70-8a1462388011"
+        ],
+        "topIds": [
+          "389fa27a-d3aa-4242-b328-e0b1198e1191",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "b51edf77-2652-4859-98e1-1920c4f34051",
+          "57edcd02-6f34-4404-bb77-4599f82f0f7b",
+          "e5447dc4-ec1c-4d5f-a987-8db7dc480ea1",
+          "eab4e355-2e0a-452e-9c3c-e8e7940333c0",
+          "d48f1c59-9914-4e3f-abfc-4fa7f49d99f7",
+          "50092023-4e5e-4444-8f70-8a1462388011",
+          "ce52f771-014e-4826-92fd-44cc6931782d",
+          "b2da24ec-992a-4e08-b477-259f809e13c3"
+        ],
+        "firstRank": 8,
+        "ms": 54.70809999999983
+      },
+      {
+        "id": "t18",
+        "query": "小克是谁",
+        "expectedIds": [
+          "50092023-4e5e-4444-8f70-8a1462388011"
+        ],
+        "topIds": [
+          "db731878-9df7-4c85-9bfd-1699cea8767f",
+          "fdd34e03-6cbf-4d80-89f3-5d0d092ef9bf",
+          "e1a62405-fb96-4450-8229-598ba88a204c",
+          "50092023-4e5e-4444-8f70-8a1462388011",
+          "19c3183a-b655-48c7-a85b-30f1ef98749d",
+          "eab4e355-2e0a-452e-9c3c-e8e7940333c0",
+          "8d6293ad-7f9e-40c4-8971-1496ee726472",
+          "f17537ad-0d6f-44a4-896b-70a54c9b0cad",
+          "d9e58659-aa09-445c-8807-ff0d82014977",
+          "2bebe82b-8176-4d55-a32f-079c2358a758"
+        ],
+        "firstRank": 4,
+        "ms": 64.1238999999996
+      },
+      {
+        "id": "t21",
+        "query": "学习通那个测验",
+        "expectedIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c"
+        ],
+        "topIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c",
+          "1844974a-55a3-4403-a4d9-b33f7027cf9c",
+          "78406426-ff54-4ea6-a961-534a2e710a26",
+          "0523adeb-ca95-48bd-b997-36a3fda2eb0a",
+          "c134399c-08d2-40e5-91c1-5e41b64b3d22",
+          "e7e5143c-ae22-4cd5-9cb3-b5b393b9df87",
+          "e39914b1-353f-461b-bf54-d8d30561e93b",
+          "47154da1-83a9-40bc-8c8f-430d71fbb603",
+          "07599b16-425f-4bb7-9052-fa78f98bcb09",
+          "b9cad423-764f-4db5-b044-3ca573add189"
+        ],
+        "firstRank": 1,
+        "ms": 54.03300000000036
+      },
+      {
+        "id": "t22",
+        "query": "买了几盒方便面",
+        "expectedIds": [
+          "9dc4cfab-34e5-4b62-8304-f499569075f8"
+        ],
+        "topIds": [
+          "9dc4cfab-34e5-4b62-8304-f499569075f8",
+          "e129702d-45b3-4876-a93a-3ebb6b9b5636",
+          "b1bcf114-3ddd-4741-a653-3a0c686f34b7",
+          "b88fc866-a339-4054-b96f-a5bfe2a15e02",
+          "259f5b05-fc83-44ce-86f0-ed99c091dc51",
+          "050ff175-6c4f-4f64-a8ab-9f378e89ca17",
+          "9ec21abe-2876-40c4-8ba3-38d4393741df",
+          "2b47e531-0cab-4100-a6c4-c38ad7f1a735",
+          "7355556b-dfe6-4a7a-ae47-82cba3a0cb35",
+          "393edf22-b8f6-4109-a9a2-efa60c184c96"
+        ],
+        "firstRank": 1,
+        "ms": 36.51350000000002
+      },
+      {
+        "id": "t23",
+        "query": "我在吃什么",
+        "expectedIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6"
+        ],
+        "topIds": [
+          "0e0d0a77-01f2-419b-806b-c00888a72abc",
+          "50e7b8d1-d4a7-4715-ba6e-42b97c343be8",
+          "4045e4a6-ca69-41c7-843f-6f00f98894eb",
+          "d913eaf4-663c-4e4d-a26b-6f9fdf3123ea",
+          "a568fe0c-121a-40db-936a-0854e689b8ee",
+          "f65aa776-ffb5-4864-9fe1-df3807e19fe4",
+          "d0a08d0b-6720-4480-95ff-272e7a0be512",
+          "525bf1df-4950-46f5-84fe-12ab4c804e8b",
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6",
+          "88bc7939-9542-47b8-86b7-5763785424ec"
+        ],
+        "firstRank": 9,
+        "ms": 47.723299999999654
+      },
+      {
+        "id": "t24",
+        "query": "下雪了吗",
+        "expectedIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1"
+        ],
+        "topIds": [
+          "c8bfbaa8-b6ee-4b98-a34d-35fbd1e73863",
+          "4482ed76-8f46-4e6b-927f-57fc77448d59",
+          "b809f218-6e8a-41f8-975e-56e7a8f53615",
+          "49aa35ef-7826-4050-861c-6300bd9b800e",
+          "583135e9-1de4-4c44-8248-2ab138a77ecf",
+          "e5c5c589-78cd-42cf-aaff-2cb17839350c",
+          "93194a6e-0ae8-40a7-bcbd-52e2629fe162",
+          "c7b45c49-f828-47e2-a03b-1bd12c29f68b",
+          "63b47c69-6d3d-4913-aa4a-616d4b1e1bb8",
+          "99ae44a5-4fe2-4a3b-a14b-22a0470c896c"
+        ],
+        "firstRank": null,
+        "ms": 65.23849999999948
+      },
+      {
+        "id": "t25",
+        "query": "语音服务没起来怎么办",
+        "expectedIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0"
+        ],
+        "topIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0",
+          "8a0f8c61-b032-4dab-87e3-6d9aff7bff84",
+          "17e0b482-7a4b-4eac-b18d-ec583e462b9a",
+          "d29d6199-63dd-49e2-9ac0-452e15c473e3",
+          "b21ce1c1-89ae-4f29-83ee-6bc9324b652c",
+          "743db916-715e-4aec-bd36-e03c21848884",
+          "8ef0fe69-99c8-412d-a932-75dc788c4769",
+          "d7485320-36a1-473c-ae1d-1c701bd1cc46",
+          "40a68b01-d590-4108-908b-59a7f9cf1874",
+          "b4860eb2-2f86-4a51-8922-fee9f4f114d5"
+        ],
+        "firstRank": 1,
+        "ms": 47.49330000000009
+      },
+      {
+        "id": "t26",
+        "query": "表情包为什么这么大",
+        "expectedIds": [
+          "3abf400a-6eb0-4cef-add2-06d02f72c94f"
+        ],
+        "topIds": [
+          "3abf400a-6eb0-4cef-add2-06d02f72c94f",
+          "aeec3d7c-4dc6-4da6-8fb4-90b52edbea58",
+          "0ee0bce2-0650-49da-8810-83cb86546fcc",
+          "a08e298c-49a6-4ec2-9f59-2e8f296a5222",
+          "38ad74be-26f6-4681-9c7d-4c0a99e647d9",
+          "a3f01859-3393-4e9b-97fe-645e394423da",
+          "25f16740-f47e-4772-8934-be6c4ae2326d",
+          "4fda21e3-467c-4c87-888c-47e2679565cc",
+          "c7d64090-7876-4fb1-9f42-6b69099eb109",
+          "922523a2-0997-4290-9ade-670566817805"
+        ],
+        "firstRank": 1,
+        "ms": 64.02019999999993
+      },
+      {
+        "id": "t27",
+        "query": "B站正式会员",
+        "expectedIds": [
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff"
+        ],
+        "topIds": [
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff",
+          "cf8ee144-a62f-4d0f-9a47-658d0c0bbe88",
+          "61f737a2-74ce-427c-9d30-594a02535be8",
+          "bili:dynamic:1275580535072096289",
+          "c3cb97a5-51fb-4d34-9a23-d6aa88983a6b",
+          "325d5c53-2860-455b-94f0-bc600b4d6986",
+          "bili:bv:BV1aQU7z3EPs",
+          "e024542d-1a92-4df1-b7fa-28a1915f7e15",
+          "bili:bv:BV11RSMz3Eno",
+          "8b143303-41f6-4223-aaa9-c633b021b255"
+        ],
+        "firstRank": 1,
+        "ms": 55.80130000000008
+      },
+      {
+        "id": "t28",
+        "query": "磁盘调度 LOOK 和 CLOOK",
+        "expectedIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac"
+        ],
+        "topIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac",
+          "d75d1be0-3b03-4a48-b30f-e4fe9eabbf42",
+          "61619743-eb83-4c27-b5c8-a1521bbed332",
+          "6050f8e6-3130-4208-b2d8-ebb5147ba5e6",
+          "c586c3ff-1f07-48f6-b996-8d141cec3240",
+          "bbd1ca07-94b7-4935-8857-5e667261bb7d",
+          "7c4e0878-dad9-46f4-ae84-95e26886e0d7",
+          "823b8758-11ca-42bb-ae89-17dc6df63e5f",
+          "8dd2d507-cc3c-485d-8b39-50f75ab7a19a",
+          "bili:bv:BV11qJ96LELG"
+        ],
+        "firstRank": 1,
+        "ms": 56.46060000000034
+      },
+      {
+        "id": "t29",
+        "query": "人类数学界前景",
+        "expectedIds": [
+          "4d502172-3b3d-4e03-b0a2-996e59cebdd9"
+        ],
+        "topIds": [
+          "24935cb1-f1d3-4fe9-9899-4441cf1efd0c",
+          "0c2abe33-f650-4da7-860e-4ad829f5fb24",
+          "c586c3ff-1f07-48f6-b996-8d141cec3240",
+          "4d502172-3b3d-4e03-b0a2-996e59cebdd9",
+          "475b06bb-edc1-4b49-a2f6-c3aa9efc687d",
+          "c7d64090-7876-4fb1-9f42-6b69099eb109",
+          "81034c15-9ee7-4a22-b02a-04a3f3b6772d",
+          "5edcda87-156e-4a19-b2d1-9a2ab7b925fb",
+          "9d93aff1-33e8-43fa-a22d-d3cac7116192",
+          "4f7ab3ba-303f-40ff-acbc-022dfe78bed3"
+        ],
+        "firstRank": 4,
+        "ms": 44.78510000000006
+      },
+      {
+        "id": "t30",
+        "query": "入党会议",
+        "expectedIds": [
+          "d164669b-5e6b-4667-9a1a-070ae5dc91e0"
+        ],
+        "topIds": [
+          "d164669b-5e6b-4667-9a1a-070ae5dc91e0",
+          "21243e0e-4ef8-404b-8175-5c8bc5632b6b",
+          "7aedcf58-3a44-451b-8a1b-e6663908149d",
+          "a63e1d25-b136-40d1-b6ce-29d0f2b72704",
+          "8557a6dd-d662-4c34-b6d4-2719d1f6e61e",
+          "12c24161-ed59-4d59-90ed-402b20132491",
+          "d6d73aa3-01ea-4609-88f2-8fa16cc9d115",
+          "876a8c59-256c-4154-b5aa-d800ca7f4c68",
+          "02739367-ffaf-40b8-8f26-644785f60124",
+          "bd2a9c38-4a3b-48cc-b8b8-60d01c5d87fc"
+        ],
+        "firstRank": 1,
+        "ms": 55.0021999999999
+      },
+      {
+        "id": "h02",
+        "query": "CLOOK 怎么算",
+        "expectedIds": [
+          "cc30ae1f-9af4-478b-aee1-da49b804b4ac"
+        ],
+        "topIds": [
+          "df52105a-affb-4aab-988b-5e2dcbb477e0",
+          "6cedddee-bdd2-4e0a-aa58-c4c57d3c9626",
+          "8e136179-c906-464c-ad56-8e53ecc161fc",
+          "9127aaa2-c068-4db4-bb5e-02033b77da14",
+          "6cc90ce1-6c58-4bd8-881e-c37e3ecebe50",
+          "cf5d6785-83f6-4910-8b95-faa6ecc36c9c",
+          "81034c15-9ee7-4a22-b02a-04a3f3b6772d",
+          "2b6a1348-8c8e-4c2d-ab41-fae9d5b67f7c",
+          "de78686b-d418-438c-b09b-38d96cce1778",
+          "8527258b-9d81-4ce7-8457-e1e5eeb97ddd"
+        ],
+        "firstRank": null,
+        "ms": 68.83299999999963
+      },
+      {
+        "id": "h03",
+        "query": "烟花易冷 source 在哪个目录",
+        "expectedIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3"
+        ],
+        "topIds": [
+          "b33c672b-82cc-4822-be56-fcb8793a46f3",
+          "2e30991a-57a1-4bfa-ae31-393e98477cda",
+          "8bff1dbc-e6b4-4b56-a3cf-11172a52665d",
+          "ae38cf50-c423-4e2e-ac64-664723b73a0f",
+          "8f94fa2d-57ed-400a-a98d-c0f1db74392c",
+          "b74c1664-0f85-4104-bc58-1d916e686970",
+          "8ab46297-7704-4718-9c3c-002291d9c3fd",
+          "22d7abfe-8c84-4573-810f-d91d7b4bf4be",
+          "1909a7d3-ae1e-4b9c-bdc7-2bd4f2b85db9",
+          "7beef0e9-8eec-4c24-a4c6-67e3058ce8b3"
+        ],
+        "firstRank": 1,
+        "ms": 48.684299999999894
+      },
+      {
+        "id": "h04",
+        "query": "学习通 20 题",
+        "expectedIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c"
+        ],
+        "topIds": [
+          "a2cebf82-8ea1-4d6c-8800-a03536ec501c",
+          "a22ca3c3-3a03-4470-876e-8e398b5d369d",
+          "9ccef22a-0ec5-49fb-b29b-d9059db21584",
+          "11dd9e67-4c95-437f-8fc7-c0bd97f406a0",
+          "4aea5eb0-39b1-4bed-b8ac-573e854e11ff",
+          "c977f752-9000-495e-a2bb-6019d9870056",
+          "4f0e9ac6-6c8e-4084-9989-c0e2bd2b7ba5",
+          "22911273-9743-4eea-897f-f7d2c867e17b",
+          "8c4c9e81-3c8d-4dd8-b16e-72f3dedc4ea8",
+          "9216e1e9-b802-47ac-950c-cbe799e0c460"
+        ],
+        "firstRank": 1,
+        "ms": 55.63600000000042
+      },
+      {
+        "id": "h05",
+        "query": "烧肉饭",
+        "expectedIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6"
+        ],
+        "topIds": [
+          "12ef306a-516f-4bb0-b839-8b47127aa9f6",
+          "e0cb22bc-317e-481e-9533-0c177341c06f",
+          "f48845a5-aeb9-4c97-a87b-1e453ba882dd",
+          "919b7799-2589-4a4e-90af-e6469aee7117",
+          "f2b85959-c677-4953-921b-bc6ea21f7fdb",
+          "224cda51-fdb0-4767-a558-ec465fcb78b3",
+          "9a5ffb5d-47bb-402d-8dd9-dd60573257fc",
+          "3fb506ca-ce98-41a5-8afa-1df85dc02d9d",
+          "c35e5b96-4b6f-42c9-bb3a-a1acbc486f61",
+          "fc6c5bba-2a58-4a62-a195-56bd67b05a27"
+        ],
+        "firstRank": 1,
+        "ms": 45.691499999999905
+      },
+      {
+        "id": "h06",
+        "query": "小雪化了",
+        "expectedIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1"
+        ],
+        "topIds": [
+          "dbe5a594-3395-4936-ad6b-a1a83c6ed2e1",
+          "62d79e0b-4536-48e5-ac1d-03a87bcd6dc2",
+          "93194a6e-0ae8-40a7-bcbd-52e2629fe162",
+          "c8bfbaa8-b6ee-4b98-a34d-35fbd1e73863",
+          "5674d21b-1e31-42b3-8433-e84cec672808",
+          "bf8793be-0c54-46e7-a048-6703717662c8",
+          "a7114bf7-dd9e-4f35-9965-296c6f3bdcd9",
+          "785b87bb-136a-4e51-9bdf-e528a9a4f666",
+          "99eddbae-fd15-4ce3-81ac-c6aeb2ee087b",
+          "9a14cb67-9e39-4276-a25b-41e59cb5a1e8"
+        ],
+        "firstRank": 1,
+        "ms": 45.3192999999992
+      },
+      {
+        "id": "h07",
+        "query": "小鲸鱼围裙",
+        "expectedIds": [
+          "09a2f911-f2aa-4242-91c6-218be91f9a6c"
+        ],
+        "topIds": [
+          "09a2f911-f2aa-4242-91c6-218be91f9a6c",
+          "6e2689af-a5cc-4b03-97f7-80638f0f1963",
+          "51a83e12-fbe1-438c-85ba-20fa6ffa2ce3",
+          "af624b8e-a3f5-4b1b-b94d-0252ecae9985",
+          "9639efa4-5615-4881-adf3-f891e5640bae",
+          "72a94e77-a11a-4c3b-85ef-6a9793a44cc7",
+          "05989bde-0fa1-47f9-ac36-f9393ec948fc",
+          "2bc370fd-2e98-493e-8794-47fce50b13fe",
+          "a675ae94-554a-44f2-b77c-3f3173de0c04",
+          "ff717fea-0729-485e-b9f8-f2354096e78f"
+        ],
+        "firstRank": 1,
+        "ms": 91.76689999999962
+      },
+      {
+        "id": "h08",
+        "query": "AI 创造公开赛",
+        "expectedIds": [
+          "bili:bv:BV1gYkpzME33",
+          "d1745f69-a49e-475c-83ff-9df6dfd8b48a",
+          "bili:bv:BV119yCzcEBd",
+          "7d6f19b4-c161-4c9c-997d-852cd1d0b440"
+        ],
+        "topIds": [
+          "bili:bv:BV119yCzcEBd",
+          "bili:bv:BV1gYkpzME33",
+          "d1745f69-a49e-475c-83ff-9df6dfd8b48a",
+          "6cedddee-bdd2-4e0a-aa58-c4c57d3c9626",
+          "6cc90ce1-6c58-4bd8-881e-c37e3ecebe50",
+          "d1b21d3a-cdf4-44be-988b-61f0704a1f8a",
+          "d92a94ea-3c20-4ecc-b539-d339cac3e9f8",
+          "46ec7d7e-c4d2-4a49-8e3e-077fb0526087",
+          "e2c6ff64-07e2-4d20-86b9-037c160783f1"
+        ],
+        "firstRank": 1,
+        "ms": 71.89769999999953
+      },
+      {
+        "id": "h09",
+        "query": "语音包启动",
+        "expectedIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0"
+        ],
+        "topIds": [
+          "40e9f126-d9d7-4dd4-92b7-6b816f9b01a0",
+          "8a0f8c61-b032-4dab-87e3-6d9aff7bff84",
+          "69792894-6ef9-49c3-92e9-5facc7a9c4d8",
+          "17e0b482-7a4b-4eac-b18d-ec583e462b9a",
+          "0c0aab8b-a080-4473-8c14-7db09d777625",
+          "d8abe2cb-537f-4091-a88a-284fc3ac6797",
+          "d1e806d1-0b31-4681-b965-6cb03c41c573",
+          "ce8c5b05-e91c-4087-b538-3595c4f307e1",
+          "2dc3ab5b-b366-41b2-a179-13a6b1f0de04",
+          "21f0492e-8584-4ab9-a9ef-d803bd67de8f"
+        ],
+        "firstRank": 1,
+        "ms": 66.0594000000001
+      },
+      {
+        "id": "h10",
+        "query": "计组二十分钟复习",
+        "expectedIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c"
+        ],
+        "topIds": [
+          "8464db34-6112-42a1-8c00-8343ff67e61c",
+          "bac1f12e-d077-459e-9a81-458f3298f24c",
+          "4771c18f-c12f-4050-8b35-cf769f5b6295",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "dff06380-849c-4684-8f41-8803b03bd414",
+          "752b76d2-e392-4a92-b68c-3909f588d9f9",
+          "39e26fdf-c669-4fbe-9c29-26d744a972a0",
+          "9ccef22a-0ec5-49fb-b29b-d9059db21584",
+          "2289699e-5cdd-4c42-89b0-c73400ef0239",
+          "9216e1e9-b802-47ac-950c-cbe799e0c460"
+        ],
+        "firstRank": 1,
+        "ms": 66.80479999999989
+      },
+      {
+        "id": "t31",
+        "query": "葡萄怎么样",
+        "expectedIds": [
+          "5cb968f7-2cb8-4f5a-9300-601cb1f345c9"
+        ],
+        "topIds": [
+          "5cb968f7-2cb8-4f5a-9300-601cb1f345c9",
+          "af8d92b0-3fb9-4390-9956-877b9cad8a61",
+          "92453a49-2d60-432e-a0a1-9fb1f8d49833",
+          "570114f1-12b1-4ebf-bca8-651304a3cde9",
+          "d47bfb3d-5f5e-44fe-9f08-85ee0f38e7d3",
+          "2efc3d2e-2c99-49ac-b7b2-c4e1c9642986",
+          "fda63fce-0aea-4b6a-956b-ff007a00218a",
+          "baa9394f-8a50-4ac7-930c-35154630641b",
+          "079abbaf-1e53-48fc-b3a6-bbf0baf5eaa0",
+          "0214ac9f-5f28-47fd-bd59-48cc1db2eae2"
+        ],
+        "firstRank": 1,
+        "ms": 41.805600000000595
+      },
+      {
+        "id": "t32",
+        "query": "我充了一百块",
+        "expectedIds": [
+          "cbb06ea7-2437-4b56-afe8-ddd2d56e335d"
+        ],
+        "topIds": [
+          "6f3c60f4-e8d0-4d43-a217-5c4093911307",
+          "cbb06ea7-2437-4b56-afe8-ddd2d56e335d",
+          "ac257783-ce90-492e-91a8-421db1b0eeec",
+          "e1e141fa-c427-4b58-a693-bcbdf6477d60",
+          "41929c0f-55a1-46ba-aba5-e4a9ab294a50",
+          "8c4e2452-e60b-4cae-8aaf-7f152d610db4",
+          "04dbb240-8ee5-436c-8713-e92fbed6bcf4",
+          "8460618f-a87b-451b-92dd-f4b58d0caa4f",
+          "7a975656-9df2-49de-8222-c86c4cb426b8",
+          "c8f69279-d7ed-46c6-bbc4-50119df3cf3a"
+        ],
+        "firstRank": 2,
+        "ms": 53.730499999999665
+      },
+      {
+        "id": "t33",
+        "query": "五块钱能吃什么",
+        "expectedIds": [
+          "3e275ffc-dce5-47cf-ab85-3fc5af610d19"
+        ],
+        "topIds": [
+          "3e275ffc-dce5-47cf-ab85-3fc5af610d19",
+          "192079f4-e19a-467b-9114-754b1792157a",
+          "c3f5fa5b-51c8-400d-afcd-c8e17ef14acd",
+          "de96c0bb-c636-4521-8f3a-cb65aeda51ae",
+          "0e0d0a77-01f2-419b-806b-c00888a72abc",
+          "04dbb240-8ee5-436c-8713-e92fbed6bcf4",
+          "d0a08d0b-6720-4480-95ff-272e7a0be512",
+          "50e7b8d1-d4a7-4715-ba6e-42b97c343be8",
+          "5a37d90c-7a0d-4348-9c71-411d4686a986",
+          "8a795b21-11a4-4abb-b97c-768276897f13"
+        ],
+        "firstRank": 1,
+        "ms": 72.59640000000036
+      }
+    ]
+  }
+}

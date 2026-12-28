@@ -13,10 +13,10 @@ import { KIND } from './store.mjs'
 import { openStore, resolveBackend } from './store-factory.mjs'
 import { buildView } from './view.mjs'
 import { applyMoodTurn, DEFAULT_DIMS } from './mood.mjs'
-import { loadTokens, searchTokens } from './tokens.mjs'
+import { loadTokens, searchTokens, saveTokens, addMemoryToTokens } from './tokens.mjs'
 import { consolidateAll } from './consolidate.mjs'
-import { loadEmbeddings, searchEmbeddings } from './embeddings.mjs'
-import { embedOne } from './embed.mjs'
+import { loadEmbeddings, searchEmbeddings, embeddingsForModel, saveEmbeddings, appendEmbeddings } from './embeddings.mjs'
+import { embedOne, embedTexts, MODEL_ID } from './embed.mjs'
 import { loadSettings } from './settings.mjs'
 
 const VERSION = '0.1.0'
@@ -77,7 +77,97 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
   const backend = String(backendOption || resolveBackend(dir)).toLowerCase()
   const store = await openStore({ dir, backend })
   const settings = loadSettings(dir)
-  const metrics = { startedAt: new Date().toISOString(), backend, requests: 0, errors: 0, viewErrors: 0, searchErrors: 0, lastError: null, lastErrorAt: null }
+  const metrics = { startedAt: new Date().toISOString(), backend, requests: 0, errors: 0, viewErrors: 0, searchErrors: 0, embedErrors: 0, lastError: null, lastErrorAt: null }
+
+  // 新记忆当天写入后，tokens.json 以前要等夜间整理才补；已整理过的日期会被 skip，
+  // 导致「当天晚些时候的记忆」永久缺关键词索引。这里改成写入时立即补倒排。
+  function addToTokenIndex(memories) {
+    const list = (Array.isArray(memories) ? memories : [memories]).filter(Boolean)
+    if (!list.length) return
+    try {
+      const tokens = loadTokens(dir)
+      for (const memory of list) addMemoryToTokens(tokens, memory)
+      saveTokens(dir, tokens)
+    } catch {}
+  }
+
+  function removeFromDerivedIndexes(id) {
+    try {
+      const tokens = loadTokens(dir)
+      let touched = false
+      for (const [token, ids] of Object.entries(tokens)) {
+        if (!Array.isArray(ids) || !ids.includes(id)) continue
+        const next = ids.filter((item) => item !== id)
+        if (next.length) tokens[token] = next
+        else delete tokens[token]
+        touched = true
+      }
+      if (touched) saveTokens(dir, tokens)
+    } catch {}
+    try {
+      const embeddings = loadEmbeddings(dir)
+      if (embeddings.delete(id)) saveEmbeddings(dir, embeddings)
+    } catch {}
+  }
+
+  // 新记忆写入后异步补向量，避免「当天晚些时候的记忆」要等第二天夜间整理才有语义索引。
+  const embedQueue = []
+  let embedTimer = null
+  let embedRunning = null
+  let consolidating = false
+  const EMBED_DEBOUNCE_MS = Math.max(1000, Number(process.env.DSH_MEMORY_EMBED_DEBOUNCE_MS) || 20000)
+
+  function scheduleEmbeddingFlush(delay = EMBED_DEBOUNCE_MS) {
+    if (embedTimer || embedRunning || consolidating) return
+    embedTimer = setTimeout(() => {
+      embedTimer = null
+      if (consolidating) { scheduleEmbeddingFlush(5000); return }
+      void flushEmbeddingQueue()
+    }, delay)
+    embedTimer.unref?.()
+  }
+
+  function queueEmbedding(memories) {
+    let added = false
+    for (const memory of (Array.isArray(memories) ? memories : [memories])) {
+      if (!memory || memory.kind !== KIND.MEMORY || !String(memory.text ?? '').trim()) continue
+      if (embedQueue.some((item) => item.id === memory.id)) continue
+      embedQueue.push(memory)
+      added = true
+    }
+    if (added) scheduleEmbeddingFlush()
+  }
+
+  async function flushEmbeddingQueue() {
+    if (embedRunning || consolidating) return
+    const batch = embedQueue.splice(0, 32)
+    if (!batch.length) return
+    embedRunning = (async () => {
+      try {
+        const embeddings = loadEmbeddings(dir)
+        const missing = batch.filter((memory) => {
+          const row = embeddings.get(memory.id)
+          return !row || row.model !== MODEL_ID
+        })
+        if (!missing.length) return
+        const vectors = await embedTexts(missing.map((memory) => memory.text))
+        const at = new Date().toISOString()
+        const entries = []
+        missing.forEach((memory, index) => {
+          if (vectors[index]?.length) entries.push({ memoryId: memory.id, model: MODEL_ID, vector: vectors[index], at })
+        })
+        appendEmbeddings(dir, entries)
+      } catch (error) {
+        metrics.embedErrors += 1
+        metrics.lastError = 'embed: ' + String(error?.message ?? error)
+        metrics.lastErrorAt = new Date().toISOString()
+      }
+    })()
+    try { await embedRunning } finally {
+      embedRunning = null
+      if (embedQueue.length) scheduleEmbeddingFlush(2000)
+    }
+  }
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`)
@@ -86,7 +176,20 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
 
     try {
       if (pathname === '/health') {
-        send(res, 200, { ok: true, version: VERSION, size: store.size, errors: store.errors.length, metrics, forgetting: settings.forgetting })
+        const embeddingAll = loadEmbeddings(dir)
+        let embeddingMismatch = 0
+        for (const item of embeddingAll.values()) {
+          if (item?.model !== MODEL_ID) embeddingMismatch += 1
+        }
+        send(res, 200, {
+          ok: true,
+          version: VERSION,
+          size: store.size,
+          errors: store.errors.length,
+          metrics,
+          forgetting: settings.forgetting,
+          embedding: { model: MODEL_ID, count: embeddingAll.size, mismatch: embeddingMismatch },
+        })
         return
       }
 
@@ -98,15 +201,18 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
 
       if (pathname === '/memories' && req.method === 'GET') {
         const limit = Math.min(1000, Math.max(1, Number(url.searchParams.get('limit')) || 100))
+        const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0)
         const kind = url.searchParams.get('kind') || null
         const since = url.searchParams.get('since') || null
-        send(res, 200, { ok: true, memories: store.list({ limit, kind, since }) })
+        send(res, 200, { ok: true, memories: store.list({ limit, kind, since, offset }), offset, total: store.size })
         return
       }
 
       if (pathname === '/memories' && req.method === 'POST') {
         const body = await readJson(req)
         const memory = await store.append(body)
+        addToTokenIndex(memory)
+        queueEmbedding(memory)
         send(res, 201, { ok: true, memory })
         return
       }
@@ -116,6 +222,8 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         const list = Array.isArray(body) ? body : body.memories
         if (!Array.isArray(list)) throw Object.assign(new Error('需要 memories 数组'), { code: 'bad_request' })
         const memories = await store.appendMany(list)
+        addToTokenIndex(memories)
+        queueEmbedding(memories)
         send(res, 201, { ok: true, count: memories.length, memories })
         return
       }
@@ -138,21 +246,35 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         }
         if (req.method === 'PATCH') {
           const patch = await readJson(req)
+          const old = store.get(id)
           const memory = await store.update(id, patch)
           if (!memory) return send(res, 404, { ok: false, code: 'not_found', error: '没有这条记忆' })
+          if (old && old.text !== memory.text) {
+            removeFromDerivedIndexes(id)
+            addToTokenIndex(memory)
+            queueEmbedding(memory)
+          }
           send(res, 200, { ok: true, memory })
           return
         }
         if (req.method === 'DELETE') {
           const removed = await store.remove(id)
           if (!removed) return send(res, 404, { ok: false, code: 'not_found', error: '没有这条记忆' })
+          removeFromDerivedIndexes(id)
           send(res, 200, { ok: true })
           return
         }
       }
 
       if (pathname === '/consolidate' && req.method === 'POST') {
-        const result = await consolidateAll(store, { embed: true })
+        consolidating = true
+        let result
+        try {
+          result = await consolidateAll(store, { embed: true })
+        } finally {
+          consolidating = false
+          if (embedQueue.length) scheduleEmbeddingFlush(2000)
+        }
         send(res, 200, { ok: true, days: result.days, embedded: result.embedded ?? null, results: result.results.map((row) => ({ day: row.day, skipped: row.skipped ?? null, memories: row.entry?.memoryIds?.length ?? 0 })) })
         return
       }
@@ -165,7 +287,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         const mode = ['hybrid', 'keyword', 'vector'].includes(requestedMode) ? requestedMode : 'hybrid'
         const tokens = loadTokens(dir)
         const tokenHits = searchTokens(tokens, query, { limit: limit * 3 })
-        const embeddingMap = loadEmbeddings(dir)
+        const embeddingMap = embeddingsForModel(loadEmbeddings(dir), MODEL_ID)
         let vectorHits = []
         let embedError = null
         if (mode !== 'keyword' && embeddingMap.size && query) {
@@ -239,7 +361,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         if (query) {
           const tokens = loadTokens(dir)
           const tokenHits = searchTokens(tokens, query, { limit: limit * 3 })
-          const embeddingMap = loadEmbeddings(dir)
+          const embeddingMap = embeddingsForModel(loadEmbeddings(dir), MODEL_ID)
           let vectorHits = []
           if (embeddingMap.size) {
             try {
@@ -264,10 +386,13 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
             merged.set(hit.id, cur)
           }
           const ranked = [...merged.entries()]
-            .map(([id, score]) => ({ id, score: score.token * 0.25 + score.vector * 0.75 }))
+            .map(([id, score]) => ({ id, ...score, score: score.token * 0.25 + score.vector * 0.75 }))
             .sort((a, b) => b.score - a.score)
-          const focused = ranked.filter((hit) => hit.score >= 0.28)
-          const hits = (focused.length ? focused : ranked).slice(0, Math.min(limit, 15))
+          // 词面命中优先；只靠向量相似度时，梯度要够高（0.65）才认 ——
+          // BGE-small 对无关中文的余弦底噪常到 0.4~0.6，0.28 的混合阈值会把旧事硬带进来。
+          const focused = ranked.filter((hit) => (hit.token > 0 ? hit.score >= 0.28 : hit.vector >= 0.65))
+          // 没有过阈值的命中就不硬塞旧事：空 recall 让 buildView 只保留 core / 真实关键词命中。
+          const hits = focused.slice(0, Math.min(limit, 15))
           recall = hits.map((hit) => store.get(hit.id)).filter((m) => m && (!conversation || !m.conversation || m.conversation === conversation))
         }
         const view = buildView(store, { conversation, query: recall.length ? '' : query, limit: recall.length ? recall.length : limit, recall, forgetting: settings.forgetting })
@@ -319,7 +444,9 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
     url: `http://${host}:${actualPort}`,
     urlFile: serviceUrlFile,
     async close() {
+      if (embedTimer) { clearTimeout(embedTimer); embedTimer = null }
       await new Promise((resolve) => server.close(resolve))
+      if (embedRunning) { try { await embedRunning } catch {} }
       store.close()
       try {
         const saved = JSON.parse(fs.readFileSync(serviceUrlFile, 'utf8'))

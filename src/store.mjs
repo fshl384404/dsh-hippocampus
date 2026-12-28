@@ -135,15 +135,16 @@ export class MemoryStore {
     return this.memories.get(String(id)) ?? null
   }
 
-  list({ limit = 100, since = null, kind = null } = {}) {
+  list({ limit = 100, since = null, kind = null, offset = 0 } = {}) {
     let out = [...this.memories.values()]
     if (kind) out = out.filter((m) => m.kind === kind)
     if (since) {
       const t = parseTime(since)
       if (t) out = out.filter((m) => parseTime(m.saidAt) >= t)
     }
-    out.sort((a, b) => parseTime(b.saidAt) - parseTime(a.saidAt))
-    return out.slice(0, Math.max(0, limit))
+    out.sort((a, b) => parseTime(b.saidAt) - parseTime(a.saidAt) || String(b.id).localeCompare(String(a.id)))
+    const start = Math.max(0, Number(offset) || 0)
+    return out.slice(start, start + Math.max(0, limit))
   }
 
   async append(input) {

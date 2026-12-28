@@ -31,3 +31,32 @@ test('视图按 conversation 隔离：不串到别的会话', async () => {
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('视图不把 QQ 自我发言当事实注入，但记录仍存库；B站见闻保留', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mem-view-self-noise-'))
+  const seed = await new MemoryStore({ dir }).open()
+  try {
+    await seed.append({ id: 'owner', text: '橘子是主人说的', saidAt: '2026-12-03T08:00:00+08:00', speaker: 'owner', conversation: 'private:1' })
+    await seed.append({ id: 'self', text: '橘子是我当时乱说的', saidAt: '2026-12-03T08:01:00+08:00', speaker: 'self', conversation: 'private:1' })
+    await seed.append({ id: 'bili', text: '橘子味的B站公开见闻', saidAt: '2026-12-03T08:02:00+08:00', speaker: 'self', conversation: 'bili', data: { source: 'bili-memory' } })
+  } finally {
+    seed.close()
+  }
+
+  const service = await startMemoryServer({ dir, port: 0, backend: 'jsonl' })
+  const headers = { authorization: `Bearer ${service.token}` }
+  try {
+    const view = await (await fetch(`${service.url}/view?conversation=private:1&query=${encodeURIComponent('橘子')}&limit=10`, { headers })).json()
+    assert.match(view.text, /橘子是主人说的/)
+    assert.doesNotMatch(view.text, /橘子是我当时乱说的/)
+
+    const all = await (await fetch(`${service.url}/memories?limit=100`, { headers })).json()
+    assert.ok(all.memories.some((m) => m.id === 'self'), '自我发言仍应存库（显式查得到）')
+
+    const bili = await (await fetch(`${service.url}/view?conversation=bili&query=${encodeURIComponent('橘子')}&limit=10`, { headers })).json()
+    assert.match(bili.text, /橘子味的B站公开见闻/)
+  } finally {
+    await service.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})

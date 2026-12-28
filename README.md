@@ -1,27 +1,36 @@
 # dsh-hippocampus
 
+**定位：SurfCore 的内部记忆组件，不是通用 DSH 记忆插件。** 这个仓库的默认路径、端口、时区、中文分词和 SurfCore 的 QQ/B站/桌宠写入都绑定在一起；发布时只当「绑定 SurfCore」或「设计/灵感参考」介绍。
+
 SurfCore 的记忆服务 + DSH 工具适配器。目标是**一个写者、一份记忆、按需视图**。
 
-- 唯一存储：`memories.jsonl`
-- 唯一写者：`scripts/serve.mjs`（独立进程）
-- 索引、视图、心情都是派生，可重建
-- DSH 插件 `lib/index.js` 只注册 `memory_search` / `memory_read` / `memory_core_read`，不读写记忆文件
+- 当前主存储：`memory.sqlite`（SQLite WAL）；`memories.jsonl` 是导出/回滚备份（`npm run export`），切换后端看 `backend.txt`
+- 唯一写者：`scripts/serve.mjs`（独立进程，端口默认 3200）
+- `lib/index.js` 是 DSH 工具适配器，只注册 `memory_search` / `memory_read` / `memory_core_read`，**不负责启动服务**
+- 索引、视图、心情、向量都是派生，可重建
+- 服务由 SurfCore 的启动/看门狗（`scripts/watchdog.mjs`，Windows 计划任务）拉起；单独装这个 npm 包不会自动起服务
 
-设计文档见 [`docs/design.md`](docs/design.md)。
+设计文档见 [`docs/design.md`](docs/design.md)（历史设计，当前主存储已迁 SQLite）。
 
 风险登记与分阶段计划：
 
 - [`docs/risk-register.md`](docs/risk-register.md)
 - [`docs/roadmap.md`](docs/roadmap.md)
 
-## 运行
+## 运行（SurfCore 内部）
 
 ```bash
 npm install
 npm run serve        # 默认 ~/.dsh/surfcore/memory-v2，端口 3200
 ```
 
-端口 3100–3199 被 Windows 保留，所以用 3200。
+一般不需要手动起；SurfCore 的 `start-all` / 看门狗会拉起。端口 3100–3199 被 Windows 保留，所以用 3200。数据目录可用 `DSH_MEMORY_DIR` 或 `--dir` 覆盖；端口用 `--port` / `DSH_MEMORY_PORT`。
+
+## 记忆注入约定
+
+- QQ/桌宠自动视图只带「主人 / 第三方」记忆和 B站公开见闻；她自己的 QQ/桌宠发言仍存库，但默认不自动进视图（防止自我发言膨胀覆盖事实），需要时用 `memory_search` 显式查。
+- QQ 的常驻人格/身份/核心记忆走 SurfCore 的 DSH systemPrompt 段（`plugins/surfcore/lib/core-prompt.js`），不是本仓库插件注册的。
+- 每次唤醒的按话题视图由 SurfCore bridge 调 `/view` 后渲染，保留日期；不要在渲染层剥掉时间（见 `../surfcore/docs/cases/2026-12-28-recall-date.md`）。
 
 ## 数据
 
@@ -37,6 +46,14 @@ npm run serve        # 默认 ~/.dsh/surfcore/memory-v2，端口 3200
 | `service.token` / `service.url` | 本地接口发现 |
 
 回滚：`npm run export` 导出 DB 到 JSONL，覆盖 `memories.jsonl`，`backend.txt` 写 `jsonl`。
+
+## 纠正错误记忆
+
+```bash
+npm run forget -- --id <memory-id>
+```
+
+先把该条完整记录追加备份到 `~/.dsh/surfcore/backups/memory-forgotten.jsonl`，再调服务的 `DELETE /memories/:id`；服务会同步清掉 `tokens.json` / `embeddings.jsonl` 里的旧 id（视图是现算的，不存）。默认备份路径可用 `DSH_MEMORY_FORGOTTEN` 或 `--out` 覆盖。
 
 ## 整理
 

@@ -73,6 +73,15 @@ function scoreMemory(memory, terms) {
   return score
 }
 
+// R04：她把每句回复也都存进记忆，久了会淹掉主人陈述，甚至把「自己当时说错的话」当成事实召回。
+// 自动视图只收「主人 / 第三方」的记忆和 B站公开见闻；她自己的 QQ/桌宠发言仍可用 memory_search 显式查。
+function isSelfNoise(memory) {
+  if (memory?.speaker !== 'self') return false
+  if (memory?.conversation === 'bili') return false
+  if (memory?.data?.source === 'bili-memory') return false
+  return true
+}
+
 export function buildView(store, { conversation = '', query = '', limit = 20, maxChars = DEFAULT_MAX_CHARS, recall = [], forgetting = null } = {}) {
   const all = store.list({ limit: 100000 })
   const forgettingOn = forgetting?.enabled === true
@@ -81,12 +90,12 @@ export function buildView(store, { conversation = '', query = '', limit = 20, ma
     .filter((m) => m.alwaysRecall)
     .sort((a, b) => (Number(b.weight) || 0) - (Number(a.weight) || 0))
 
-  let pool = all.filter((m) => !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && !cold(m))
+  let pool = all.filter((m) => !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && !isSelfNoise(m) && !cold(m))
   if (conversation) {
     pool = pool.filter((m) => !m.conversation || m.conversation === conversation)
   }
 
-  const recallList = (Array.isArray(recall) ? recall : []).filter((m) => m && !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && !cold(m))
+  const recallList = (Array.isArray(recall) ? recall : []).filter((m) => m && !m.alwaysRecall && m.kind !== KIND.MOOD_HISTORY && !isSelfNoise(m) && !cold(m))
   const recallIds = new Set(recallList.map((m) => m.id))
   let rest = pool.filter((m) => !recallIds.has(m.id))
 

@@ -11,10 +11,15 @@ export function embeddingsFile(dir) {
   return path.join(dir, 'embeddings.jsonl')
 }
 
+const embeddingCache = new Map()
+
 export function loadEmbeddings(dir) {
   const file = embeddingsFile(dir)
+  let stat = null
+  try { stat = fs.statSync(file) } catch { return new Map() }
+  const hit = embeddingCache.get(file)
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.map
   const map = new Map()
-  if (!fs.existsSync(file)) return map
   for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
     const raw = line.trim()
     if (!raw) continue
@@ -23,6 +28,7 @@ export function loadEmbeddings(dir) {
       if (item && item.memoryId && Array.isArray(item.vector)) map.set(item.memoryId, item)
     } catch {}
   }
+  embeddingCache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, map })
   return map
 }
 
@@ -38,6 +44,38 @@ export function saveEmbeddings(dir, map) {
     fs.copyFileSync(tmp, file)
     fs.unlinkSync(tmp)
   }
+  try {
+    const stat = fs.statSync(file)
+    embeddingCache.set(file, { mtimeMs: stat.mtimeMs, size: stat.size, map })
+  } catch { embeddingCache.delete(file) }
+}
+
+/** 后台补向量时追加行，避免每来一条新记忆就重写 32MB embeddings.jsonl。 */
+export function appendEmbeddings(dir, entries) {
+  const list = (Array.isArray(entries) ? entries : []).filter((entry) => entry?.memoryId && Array.isArray(entry.vector) && entry.vector.length)
+  if (!list.length) return 0
+  fs.mkdirSync(dir, { recursive: true })
+  const file = embeddingsFile(dir)
+  fs.appendFileSync(file, `${list.map((entry) => JSON.stringify(entry)).join('\n')}\n`, { encoding: 'utf8', mode: 0o600 })
+  const hit = embeddingCache.get(file)
+  if (hit) {
+    for (const entry of list) hit.map.set(entry.memoryId, entry)
+    try {
+      const stat = fs.statSync(file)
+      hit.mtimeMs = stat.mtimeMs
+      hit.size = stat.size
+    } catch {}
+  }
+  return list.length
+}
+
+export function embeddingsForModel(map, model) {
+  if (!model) return map
+  const out = new Map()
+  for (const [id, item] of map) {
+    if (item?.model === model) out.set(id, item)
+  }
+  return out
 }
 
 export function cosine(a, b) {

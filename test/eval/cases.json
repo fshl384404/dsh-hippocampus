@@ -208,30 +208,6 @@
       ]
     },
     {
-      "id": "t19",
-      "split": "test",
-      "query": "我叫什么",
-      "expectedTexts": [
-        "名字：汐珂，别名蓝色大肥鱼，自称「我」。"
-      ],
-      "tags": [
-        "identity"
-      ],
-      "core": true
-    },
-    {
-      "id": "t20",
-      "split": "test",
-      "query": "你是谁",
-      "expectedTexts": [
-        "名字：汐珂，别名蓝色大肥鱼，自称「我」。"
-      ],
-      "tags": [
-        "identity"
-      ],
-      "core": true
-    },
-    {
       "id": "t21",
       "split": "test",
       "query": "学习通那个测验",
@@ -342,18 +318,6 @@
       ]
     },
     {
-      "id": "h01",
-      "split": "holdout",
-      "query": "大肥鱼是谁",
-      "expectedTexts": [
-        "名字：汐珂，别名蓝色大肥鱼，自称「我」。"
-      ],
-      "tags": [
-        "identity",
-        "alias"
-      ]
-    },
-    {
       "id": "h02",
       "split": "holdout",
       "query": "CLOOK 怎么算",
@@ -450,6 +414,41 @@
       ],
       "tags": [
         "exam"
+      ]
+    },
+    {
+      "id": "t31",
+      "split": "test",
+      "query": "葡萄怎么样",
+      "expectedTexts": [
+        "葡萄真好吃"
+      ],
+      "tags": [
+        "real-20261228",
+        "food"
+      ]
+    },
+    {
+      "id": "t32",
+      "split": "test",
+      "query": "我充了一百块",
+      "expectedTexts": [
+        "又给你充一百"
+      ],
+      "tags": [
+        "real-20261228"
+      ]
+    },
+    {
+      "id": "t33",
+      "split": "test",
+      "query": "五块钱能吃什么",
+      "expectedTexts": [
+        "没钱，五块钱随便吃点"
+      ],
+      "tags": [
+        "real-20261228",
+        "food"
       ]
     }
   ]

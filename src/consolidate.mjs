@@ -60,7 +60,10 @@ export async function consolidateDay(store, day, { now = Date.now(), embed = fal
 
   if (embed) {
     const embeddings = loadEmbeddings(dir)
-    const missing = memories.filter((memory) => !embeddings.has(memory.id))
+    const missing = memories.filter((memory) => {
+      const row = embeddings.get(memory.id)
+      return !row || row.model !== embedModel
+    })
     if (missing.length) {
       const embedFn = embedder ?? (async (texts) => (await import('./embed.mjs')).embedTexts(texts))
       const vectors = await embedFn(missing.map((memory) => memory.text))
@@ -99,7 +102,11 @@ export async function embedMissing(store, { now = Date.now(), embedder = null, e
   const embeddings = loadEmbeddings(dir)
   const missing = store
     .list({ limit: 1000000 })
-    .filter((memory) => memory.kind === KIND.MEMORY && !embeddings.has(memory.id))
+    .filter((memory) => {
+      if (memory.kind !== KIND.MEMORY) return false
+      const row = embeddings.get(memory.id)
+      return !row || row.model !== embedModel
+    })
   if (!missing.length) return { added: 0, total: embeddings.size }
 
   const embedFn = embedder ?? (async (texts) => (await import('./embed.mjs')).embedTexts(texts))
@@ -117,15 +124,22 @@ export async function embedMissing(store, { now = Date.now(), embedder = null, e
 
 export async function consolidateAll(store, { now = Date.now(), embed = false, embedder = null, embedModel = MODEL_ID } = {}) {
   const days = listDays(store)
-  // 索引缺失时按全部记忆重建关键词倒排，避免只补当天
+  // 关键词倒排只增不减；每天整理时补齐所有还没进倒排的记忆（含当天晚些时候新增、
+  // 当天索引已存在而被 skip 的记忆），避免永远缺关键词索引。
   const tokens = loadTokens(store.dir)
-  if (!Object.keys(tokens).length) {
-    for (const memory of store.list({ limit: 1000000 })) {
-      if (memory.kind === KIND.MOOD_HISTORY) continue
-      addMemoryToTokens(tokens, memory)
-    }
-    saveTokens(store.dir, tokens)
+  const indexedIds = new Set()
+  for (const ids of Object.values(tokens)) {
+    if (Array.isArray(ids)) for (const id of ids) indexedIds.add(id)
   }
+  let tokensTouched = false
+  for (const memory of store.list({ limit: 1000000 })) {
+    if (memory.kind === KIND.MOOD_HISTORY) continue
+    if (indexedIds.has(memory.id)) continue
+    addMemoryToTokens(tokens, memory)
+    indexedIds.add(memory.id)
+    tokensTouched = true
+  }
+  if (tokensTouched) saveTokens(store.dir, tokens)
   const results = []
   for (const day of days) {
     results.push({ day, ...(await consolidateDay(store, day, { now })) })

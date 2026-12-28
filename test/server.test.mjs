@@ -4,6 +4,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { startMemoryServer } from '../src/server.mjs'
+import { saveTokens, tokensFile } from '../src/tokens.mjs'
+import { saveEmbeddings, embeddingsFile } from '../src/embeddings.mjs'
 
 function tempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-memory-srv-'))
@@ -39,7 +41,7 @@ test('health 不需要令牌，其它接口需要', async () => {
 })
 
 test('写入、读取、更新、删除一条记忆', async () => {
-  await withServer(async (service) => {
+  await withServer(async (service, dir) => {
     const auth = { authorization: `Bearer ${service.token}`, 'content-type': 'application/json' }
     const created = await json(`${service.url}/memories`, {
       method: 'POST',
@@ -49,6 +51,8 @@ test('写入、读取、更新、删除一条记忆', async () => {
     assert.equal(created.status, 201)
     const id = created.body.memory.id
     assert.equal(created.body.memory.text, '今天吃了两盒面')
+    const tokenIndex = JSON.parse(fs.readFileSync(tokensFile(dir), 'utf8')).tokens
+    assert.ok(Object.values(tokenIndex).some((ids) => Array.isArray(ids) && ids.includes(id)), '新记忆应立即进关键词倒排')
 
     const got = await json(`${service.url}/memories/${id}`, { headers: auth })
     assert.equal(got.body.memory.id, id)
@@ -64,8 +68,12 @@ test('写入、读取、更新、删除一条记忆', async () => {
     assert.match(view.body.text, /面吃完了/)
     assert.match(view.body.text, /时间是先后顺序/)
 
+    saveTokens(dir, { demo: [id] })
+    saveEmbeddings(dir, new Map([[id, { memoryId: id, model: 'test', vector: [1] }]]))
     const removed = await json(`${service.url}/memories/${id}`, { method: 'DELETE', headers: auth })
     assert.equal(removed.status, 200)
+    assert.doesNotMatch(fs.readFileSync(tokensFile(dir), 'utf8'), new RegExp(id))
+    assert.doesNotMatch(fs.readFileSync(embeddingsFile(dir), 'utf8'), new RegExp(id))
     const missing = await json(`${service.url}/memories/${id}`, { headers: auth })
     assert.equal(missing.status, 404)
   })

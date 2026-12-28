@@ -63,3 +63,20 @@ test('夜间整理：生成索引、写当天心情历史、重复跑不重复�
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('当天索引已存在时，晚些新增的记忆仍会补进关键词倒排', async () => {
+  const dir = tempDir()
+  const store = await new MemoryStore({ dir }).open()
+  try {
+    await store.append({ text: '中午吃了面', saidAt: '2026-12-03T12:00:00+08:00' })
+    const now = Date.parse('2026-12-03T20:00:00+08:00')
+    await consolidateAll(store, { now })
+    const late = await store.append({ text: '夜宵吃了苹果', saidAt: '2026-12-03T21:30:00+08:00' })
+    await consolidateAll(store, { now: now + 3600000 })
+    const ids = searchTokens(loadTokens(dir), '苹果', { limit: 10 }).map((hit) => hit.id)
+    assert.ok(ids.includes(late.id), '已索引日期的新记忆应该补进倒排')
+  } finally {
+    store.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})

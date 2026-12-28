@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { MemoryStore } from '../src/store.mjs'
-import { cosine, loadEmbeddings, searchEmbeddings } from '../src/embeddings.mjs'
+import { cosine, loadEmbeddings, saveEmbeddings, searchEmbeddings, embeddingsForModel } from '../src/embeddings.mjs'
 import { consolidateAll } from '../src/consolidate.mjs'
 
 test('余弦：相同为 1，正交为 0', () => {
@@ -35,6 +35,26 @@ test('整理时用假 embedder 写入向量，检索能命中', async () => {
     assert.equal(map.size, 2)
     const hits = searchEmbeddings(map, [1, 0, 0.1], { limit: 2 })
     assert.equal(store.get(hits[0].id).text, '明天十点考试')
+  } finally {
+    store.close()
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('模型变更：旧模型向量不参与检索，整理时按新模型重嵌入', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-memory-emb-model-'))
+  const store = await new MemoryStore({ dir }).open()
+  try {
+    await store.append({ id: 'm1', text: '旧模型向量', saidAt: '2026-12-03T08:00:00+08:00' })
+    const legacy = new Map([['m1', { memoryId: 'm1', model: 'old-model', vector: [1, 0, 0] }]])
+    saveEmbeddings(dir, legacy)
+    assert.equal(embeddingsForModel(loadEmbeddings(dir), 'new-model').size, 0)
+    assert.equal(embeddingsForModel(loadEmbeddings(dir), 'old-model').size, 1)
+
+    const fakeEmbedder = async (texts) => texts.map(() => [0, 1, 0])
+    const result = await consolidateAll(store, { embed: true, embedder: fakeEmbedder, embedModel: 'new-model' })
+    assert.equal(result.embedded.added, 1)
+    assert.equal(loadEmbeddings(dir).get('m1').model, 'new-model')
   } finally {
     store.close()
     fs.rmSync(dir, { recursive: true, force: true })
