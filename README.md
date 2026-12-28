@@ -4,6 +4,8 @@
 
 SurfCore 的记忆服务 + DSH 工具适配器。目标是**一个写者、一份记忆、按需视图**。
 
+> 配套边界：本仓库只放 memory service、DSH 工具适配器、索引/评估和运维脚本。SurfCore 侧的接入改动（QQ 唤醒的日期保留、常驻 systemPrompt 核心层、会话滚动配置、桥接/桌宠写入逻辑等）在 SurfCore 工作区里，不在这个仓库；文档只声称本仓库能独立验证的部分。
+
 - 当前主存储：`memory.sqlite`（SQLite WAL）；`memories.jsonl` 是导出/回滚备份（`npm run export`），切换后端看 `backend.txt`
 - 唯一写者：`scripts/serve.mjs`（独立进程，端口默认 3200）
 - `lib/index.js` 是 DSH 工具适配器，只注册 `memory_search` / `memory_read` / `memory_core_read`，**不负责启动服务**

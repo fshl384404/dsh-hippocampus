@@ -131,11 +131,17 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
     let added = false
     for (const memory of (Array.isArray(memories) ? memories : [memories])) {
       if (!memory || memory.kind !== KIND.MEMORY || !String(memory.text ?? '').trim()) continue
-      if (embedQueue.some((item) => item.id === memory.id)) continue
-      embedQueue.push(memory)
+      const index = embedQueue.findIndex((item) => item.id === memory.id)
+      if (index >= 0) embedQueue[index] = memory
+      else embedQueue.push(memory)
       added = true
     }
     if (added) scheduleEmbeddingFlush()
+  }
+
+  function dequeueEmbedding(id) {
+    const index = embedQueue.findIndex((item) => item.id === id)
+    if (index >= 0) embedQueue.splice(index, 1)
   }
 
   async function flushEmbeddingQueue() {
@@ -145,7 +151,9 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
     embedRunning = (async () => {
       try {
         const embeddings = loadEmbeddings(dir)
-        const missing = batch.filter((memory) => {
+        // 队列等待期间可能被 PATCH / DELETE；以库里当前状态为准，避免给已删记忆补向量或补旧文本。
+        const current = batch.map((memory) => store.get(memory.id)).filter(Boolean)
+        const missing = current.filter((memory) => {
           const row = embeddings.get(memory.id)
           return !row || row.model !== MODEL_ID
         })
@@ -260,6 +268,7 @@ export async function startMemoryServer({ dir = defaultMemoryDir(), port = 0, ho
         if (req.method === 'DELETE') {
           const removed = await store.remove(id)
           if (!removed) return send(res, 404, { ok: false, code: 'not_found', error: '没有这条记忆' })
+          dequeueEmbedding(id)
           removeFromDerivedIndexes(id)
           send(res, 200, { ok: true })
           return
